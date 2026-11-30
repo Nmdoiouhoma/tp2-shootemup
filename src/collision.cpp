@@ -29,10 +29,13 @@ namespace shootemup {
         auto count{0};
         for (auto &projectile: projectiles) {
             for (auto &enemy: enemies) {
-                if (intersects(projectile.getBounds(), enemy.getBounds()) && !enemy.isDestroyed()) {
+                if (intersects(projectile.getBounds(), enemy.getBounds()) && !enemy.isDestroyed() && !projectile.
+                    isDestroyed()) {
                     projectile.destroy();
-                    enemy.destroy();
-                    count++;
+                    enemy.hit();
+                    if (enemy.isDestroyed()) {
+                        count++;
+                    }
                 }
             }
         }

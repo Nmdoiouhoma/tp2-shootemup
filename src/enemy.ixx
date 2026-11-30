@@ -31,6 +31,8 @@ export namespace shootemup {
 
         bool isDestroyed() const;
 
+        void hit();
+
     private:
         Vector2 position_{0.0F, 0.0F};
         float height_{40.0F};

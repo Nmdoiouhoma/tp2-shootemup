@@ -21,5 +21,7 @@ export namespace shootemup {
         std::uniform_real_distribution<float> spawnX_;
         std::uniform_int_distribution<int> spawnType_{0, 2};
         std::mt19937 randomEngine_{std::random_device{}()};
+        std::uniform_real_distribution<float> spawnDelayFactor_{0.5F, 1.5F};
+        float nextSpawnDelay_{spawnInterval_};
     };
 }

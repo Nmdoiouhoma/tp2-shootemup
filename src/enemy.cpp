@@ -61,4 +61,12 @@ namespace shootemup {
     bool Enemy::isDestroyed() const {
         return destroyed_;
     }
+    
+    void Enemy::hit() {
+        health_--;
+
+        if (health_ <= 0) {
+            destroy();
+        }
+    }
 }
