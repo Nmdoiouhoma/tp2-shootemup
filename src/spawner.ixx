@@ -7,7 +7,9 @@ export namespace shootemup {
     class Spawner {
     public:
         explicit Spawner(float screenWidth);
+
         void spawnEnemies(float deltaSeconds, std::vector<Enemy> &enemies);
+
         void reset();
 
     private:

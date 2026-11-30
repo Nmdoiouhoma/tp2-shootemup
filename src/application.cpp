@@ -28,7 +28,7 @@ namespace shootemup {
             isRunning_ = false;
         }
         if (input_.firePressed() && gameState_ == GameState::Playing) {
-            const float projectileX{player_.getX() + player_.getWidth() / 2.0F - 2.5F};
+            const float projectileX{player_.getX() + player_.getWidth() / 2.0F};
             const float projectileY{player_.getY()};
             const Vector2 startPosition{projectileX, projectileY};
             projectiles_.push_back(Projectile{startPosition});
@@ -74,7 +74,7 @@ namespace shootemup {
     }
 
     void Application::handleCollisions() {
-        const int earnedPoints = collisionManager_.handleProjectilesHitEnemies(projectiles_, enemies_);
+        const int earnedPoints{collisionManager_.handleProjectilesHitEnemies(projectiles_, enemies_)};
         session_.addPoints(earnedPoints);
         if (collisionManager_.isPlayerHit(player_, enemies_)) {
             session_.loseLife();
@@ -109,10 +109,10 @@ namespace shootemup {
         }
 
         if (gameState_ == GameState::Playing) {
-            const std::string scoreText = std::format("Score : {}", session_.getScore());
-            const std::string health = std::format("Vie : {}", session_.getLives());
+            const std::string scoreText{std::format("Score : {}", session_.getScore())};
+            const std::string livesText{std::format("Vies : {}", session_.getLives())};
             window_.drawText(scoreText, 10.0F, 10.0F, 2.0F);
-            window_.drawText(health, 10.0F, 30.0F, 2.0F);
+            window_.drawText(livesText, 10.0F, 30.0F, 2.0F);
         }
 
         if (gameState_ == GameState::GameOver) {

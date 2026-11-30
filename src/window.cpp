@@ -2,7 +2,6 @@ module;
 #include <SDL3/SDL.h>
 module window;
 
-
 namespace window {
     Window::Window(std::string_view title, int width, int height)
         : window_{

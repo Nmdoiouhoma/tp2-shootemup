@@ -1,7 +1,6 @@
 export module rectangle;
 
 export namespace shootemup {
-
     struct Rectangle {
         float x{};
         float y{};

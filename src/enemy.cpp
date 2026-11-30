@@ -1,7 +1,5 @@
 module enemy;
-
 namespace shootemup {
-
     Enemy::Enemy(Vector2 position, EnemyType type) : position_{position} {
         switch (type) {
             case EnemyType::Small:
@@ -9,21 +7,21 @@ namespace shootemup {
                 height_ = smallHeight_;
                 width_ = smallWidth_;
                 health_ = smallHealth_;
-                point_ = smallPoint_;
+                points_ = smallPoints_;
                 break;
             case EnemyType::Medium:
                 speed_ = mediumSpeed_;
                 height_ = mediumHeight_;
                 width_ = mediumWidth_;
                 health_ = mediumHealth_;
-                point_ = mediumPoint_;
+                points_ = mediumPoints_;
                 break;
             case EnemyType::Big:
                 speed_ = bigSpeed_;
                 height_ = bigHeight_;
                 width_ = bigWidth_;
                 health_ = bigHealth_;
-                point_ = bigPoint_;
+                points_ = bigPoints_;
                 break;
         }
     }
@@ -52,8 +50,16 @@ namespace shootemup {
         return position_.y;
     }
 
-    int Enemy::getPoint() const {
-        return point_;
+    int Enemy::getPoints() const {
+        return points_;
+    }
+
+    float Enemy::getMaxHeight() {
+        return maxHeight_;
+    }
+
+    float Enemy::getMaxWidth() {
+        return maxWidth_;
     }
 
     Rectangle Enemy::getBounds() const {

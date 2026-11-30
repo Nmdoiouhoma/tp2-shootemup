@@ -2,6 +2,7 @@ module projectile;
 
 namespace shootemup {
     Projectile::Projectile(Vector2 position) : position_{position} {
+        position_.x -= width_ / 2.0F;
     }
 
     void Projectile::update(float deltaSeconds) {

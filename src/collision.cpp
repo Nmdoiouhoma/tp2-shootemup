@@ -34,7 +34,7 @@ namespace shootemup {
                     projectile.destroy();
                     enemy.hit();
                     if (enemy.isDestroyed()) {
-                        points += enemy.getPoint();
+                        points += enemy.getPoints();
                     }
                 }
             }

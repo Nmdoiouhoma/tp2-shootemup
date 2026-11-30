@@ -7,7 +7,7 @@ int main() {
     try {
         shootemup::Application application{};
         application.run();
-    } catch (const std::exception& e) {
+    } catch (const std::exception &e) {
         std::println("Exception: {}", e.what());
         return 1;
     }
