@@ -8,6 +8,7 @@ import vector2;
 import enemy;
 import collision;
 import spawner;
+import session;
 
 export namespace shootemup {
     enum class GameState {
@@ -42,21 +43,16 @@ export namespace shootemup {
 
         static constexpr int screenWidth_{800};
         static constexpr int screenHeight_{600};
-
-        static constexpr int pointsPerEnemy_{10};
-        static constexpr int startingLives_{3};
-
         SdlContext sdlContext_;
         window::Window window_;
         Spawner spawner_;
         Player player_;
+        GameSession session_;
         std::vector<Projectile> projectiles_{};
         std::vector<Enemy> enemies_;
         bool isRunning_{true};
         std::chrono::steady_clock::time_point previousTime_{std::chrono::steady_clock::now()};
         CollisionManager collisionManager_{};
-        int lives_{startingLives_};
-        int score_{0};
         GameState gameState_{GameState::Playing};
     };
 }

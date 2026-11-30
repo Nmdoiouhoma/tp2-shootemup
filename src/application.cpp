@@ -53,7 +53,7 @@ namespace shootemup {
         updateObjects(deltaSeconds);
         handleCollisions();
         handleEnemiesPassed();
-        if (lives_ <= 0) {
+        if (session_.isOver()) {
             gameState_ = GameState::GameOver;
         }
         removeDeadObjects();
@@ -61,8 +61,7 @@ namespace shootemup {
     }
 
     void Application::restart() {
-        score_ = 0;
-        lives_ = startingLives_;
+        session_.reset();
         gameState_ = GameState::Playing;
         player_ = Player{screenWidth_, screenHeight_};
         projectiles_.clear();
@@ -101,9 +100,9 @@ namespace shootemup {
 
     void Application::handleCollisions() {
         const int countDestroyedEnemies = collisionManager_.handleProjectilesHitEnemies(projectiles_, enemies_);
-        score_ += countDestroyedEnemies * pointsPerEnemy_;
+        session_.addDestroyedEnemies(countDestroyedEnemies);
         if (collisionManager_.isPlayerHit(player_, enemies_)) {
-            lives_--;
+            session_.loseLife();
         }
     }
 
@@ -119,7 +118,7 @@ namespace shootemup {
     void Application::handleEnemiesPassed() {
         for (const auto &enemy: enemies_) {
             if (enemy.isOffScreen(screenHeight_)) {
-                lives_--;
+                session_.loseLife();
             }
         }
     }
@@ -136,7 +135,7 @@ namespace shootemup {
         if (gameState_ == GameState::GameOver) {
             const float titleX{(screenWidth_ - window_.textWidth("GAME OVER", 4.0F)) / 2};
             window_.drawText("GAME OVER", titleX, 280.0F, 4.0F);
-            const std::string scoreText{std::format("Score : {}", score_)};
+            const std::string scoreText{std::format("Score : {}", session_.getScore())};
             const float scoreX{(screenWidth_ - window_.textWidth(scoreText, 2.0F)) / 2};
             window_.drawText(scoreText, scoreX, 330.0F, 2.0F);
         }
