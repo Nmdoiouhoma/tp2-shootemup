@@ -13,6 +13,8 @@ export namespace shootemup {
 
         int getScore() const;
 
+        int getLives() const;
+
         void reset();
 
     private:

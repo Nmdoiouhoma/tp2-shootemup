@@ -21,4 +21,8 @@ namespace shootemup {
         score_ = 0;
         lives_ = startingLives_;
     }
+
+    int GameSession::getLives() const {
+        return lives_;
+    }
 }

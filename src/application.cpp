@@ -107,6 +107,14 @@ namespace shootemup {
         for (const auto &enemy: enemies_) {
             window_.drawRectangle(enemy.getBounds());
         }
+
+        if (gameState_ == GameState::Playing) {
+            const std::string scoreText = std::format("Score : {}", session_.getScore());
+            const std::string health = std::format("Vie : {}", session_.getLives());
+            window_.drawText(scoreText, 10.0F, 10.0F, 2.0F);
+            window_.drawText(health, 10.0F, 30.0F, 2.0F);
+        }
+
         if (gameState_ == GameState::GameOver) {
             const float titleX{(screenWidth_ - window_.textWidth("GAME OVER", 4.0F)) / 2};
             window_.drawText("GAME OVER", titleX, 280.0F, 4.0F);
