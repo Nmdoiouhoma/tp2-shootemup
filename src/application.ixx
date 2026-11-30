@@ -9,6 +9,7 @@ import enemy;
 import collision;
 import spawner;
 import session;
+import input;
 
 export namespace shootemup {
     enum class GameState {
@@ -48,6 +49,7 @@ export namespace shootemup {
         Spawner spawner_;
         Player player_;
         GameSession session_;
+        Input input_;
         std::vector<Projectile> projectiles_{};
         std::vector<Enemy> enemies_;
         bool isRunning_{true};

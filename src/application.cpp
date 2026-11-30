@@ -1,6 +1,3 @@
-module;
-#include <SDL3/SDL.h>
-
 module application;
 
 namespace shootemup {
@@ -21,30 +18,23 @@ namespace shootemup {
                 update(elapsed.count());
             }
             render();
-            SDL_Delay(16);
+            std::this_thread::sleep_for(std::chrono::milliseconds{16});
         }
     }
 
     void Application::handleEvents() {
-        SDL_Event event{};
-        while (SDL_PollEvent(&event)) {
-            if (event.type == SDL_EVENT_QUIT) {
-                isRunning_ = false;
-            }
-            if (event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_ESCAPE) {
-                isRunning_ = false;
-            }
-            if (event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_SPACE && gameState_ ==
-                GameState::Playing) {
-                const float projectileX{player_.getX() + player_.getWidth() / 2.0F - 2.5F};
-                const float projectileY{player_.getY()};
-                const Vector2 startPosition{projectileX, projectileY};
-                projectiles_.push_back(Projectile{startPosition});
-            }
-            if (gameState_ == GameState::GameOver && event.type == SDL_EVENT_KEY_DOWN && event.key.scancode ==
-                SDL_SCANCODE_RETURN) {
-                restart();
-            }
+        input_.update();
+        if (input_.quitRequested()) {
+            isRunning_ = false;
+        }
+        if (input_.firePressed() && gameState_ == GameState::Playing) {
+            const float projectileX{player_.getX() + player_.getWidth() / 2.0F - 2.5F};
+            const float projectileY{player_.getY()};
+            const Vector2 startPosition{projectileX, projectileY};
+            projectiles_.push_back(Projectile{startPosition});
+        }
+        if (input_.restartPressed() && gameState_ == GameState::GameOver) {
+            restart();
         }
     }
 
@@ -70,23 +60,8 @@ namespace shootemup {
     }
 
     void Application::updatePlayer(float deltaSeconds) {
-        const bool *keys{SDL_GetKeyboardState(nullptr)};
-        float directionX{0.0F};
-        float directionY{0.0F};
-
-        if (keys[SDL_SCANCODE_LEFT] == true) {
-            directionX -= 1.0F;
-        }
-        if (keys[SDL_SCANCODE_RIGHT] == true) {
-            directionX += 1.0F;
-        }
-        if (keys[SDL_SCANCODE_UP] == true) {
-            directionY -= 1.0F;
-        }
-        if (keys[SDL_SCANCODE_DOWN] == true) {
-            directionY += 1.0F;
-        }
-        player_.update(directionX, directionY, deltaSeconds);
+        const Vector2 direction{input_.direction()};
+        player_.update(direction.x, direction.y, deltaSeconds);
     }
 
     void Application::updateObjects(float deltaSeconds) {
