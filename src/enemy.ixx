@@ -25,6 +25,8 @@ export namespace shootemup {
 
         float getY() const;
 
+        int getPoint() const;
+
         Rectangle getBounds() const;
 
         void destroy();
@@ -39,10 +41,15 @@ export namespace shootemup {
         float width_{40.0F};
         float speed_{0.0F};
         int health_{};
+        int point_{};
 
         static constexpr int smallHealth_{1};
         static constexpr int mediumHealth_{2};
         static constexpr int bigHealth_{3};
+
+        static constexpr int smallPoint_{10};
+        static constexpr int mediumPoint_{20};
+        static constexpr int bigPoint_{30};
 
         static constexpr float smallSpeed_{150.0F};
         static constexpr float mediumSpeed_{70.0F};

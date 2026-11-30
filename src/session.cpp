@@ -1,8 +1,8 @@
 module session;
 
 namespace shootemup {
-    void GameSession::addDestroyedEnemies(int count) {
-        score_ += pointsPerEnemy_* count;
+    void GameSession::addPoints(int points) {
+        score_ += points;
     }
 
     void GameSession::loseLife() {

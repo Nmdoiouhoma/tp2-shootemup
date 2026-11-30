@@ -26,7 +26,7 @@ namespace shootemup {
 
     int CollisionManager::handleProjectilesHitEnemies(std::vector<Projectile> &projectiles,
                                                       std::vector<Enemy> &enemies) {
-        auto count{0};
+        auto points{0};
         for (auto &projectile: projectiles) {
             for (auto &enemy: enemies) {
                 if (intersects(projectile.getBounds(), enemy.getBounds()) && !enemy.isDestroyed() && !projectile.
@@ -34,12 +34,12 @@ namespace shootemup {
                     projectile.destroy();
                     enemy.hit();
                     if (enemy.isDestroyed()) {
-                        count++;
+                        points += enemy.getPoint();
                     }
                 }
             }
         }
-        return count;
+        return points;
     }
 
     bool CollisionManager::isPlayerHit(const Player &player, std::vector<Enemy> &enemies) const {

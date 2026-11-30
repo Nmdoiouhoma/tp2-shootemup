@@ -9,18 +9,21 @@ namespace shootemup {
                 height_ = smallHeight_;
                 width_ = smallWidth_;
                 health_ = smallHealth_;
+                point_ = smallPoint_;
                 break;
             case EnemyType::Medium:
                 speed_ = mediumSpeed_;
                 height_ = mediumHeight_;
                 width_ = mediumWidth_;
                 health_ = mediumHealth_;
+                point_ = mediumPoint_;
                 break;
             case EnemyType::Big:
                 speed_ = bigSpeed_;
                 height_ = bigHeight_;
                 width_ = bigWidth_;
                 health_ = bigHealth_;
+                point_ = bigPoint_;
                 break;
         }
     }
@@ -49,6 +52,10 @@ namespace shootemup {
         return position_.y;
     }
 
+    int Enemy::getPoint() const {
+        return point_;
+    }
+
     Rectangle Enemy::getBounds() const {
         Rectangle rectangle{position_.x, position_.y, width_, height_};
         return rectangle;
@@ -61,7 +68,7 @@ namespace shootemup {
     bool Enemy::isDestroyed() const {
         return destroyed_;
     }
-    
+
     void Enemy::hit() {
         health_--;
 

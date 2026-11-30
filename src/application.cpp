@@ -74,8 +74,8 @@ namespace shootemup {
     }
 
     void Application::handleCollisions() {
-        const int countDestroyedEnemies = collisionManager_.handleProjectilesHitEnemies(projectiles_, enemies_);
-        session_.addDestroyedEnemies(countDestroyedEnemies);
+        const int earnedPoints = collisionManager_.handleProjectilesHitEnemies(projectiles_, enemies_);
+        session_.addPoints(earnedPoints);
         if (collisionManager_.isPlayerHit(player_, enemies_)) {
             session_.loseLife();
         }
