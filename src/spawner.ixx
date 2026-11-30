@@ -1,0 +1,25 @@
+export module spawner;
+import std;
+import vector2;
+import enemy;
+
+export namespace shootemup {
+    class Spawner {
+    public:
+        explicit Spawner(float screenWidth);
+        void spawnEnemies(float deltaSeconds, std::vector<Enemy> &enemies);
+        void reset();
+
+    private:
+        static constexpr float minimumSpawnInterval_{0.3F};
+        static constexpr float spawnIntervalDecrease_{0.02F};
+        static constexpr float spawnInterval_{1.0F};
+
+        float currentSpawnInterval_{spawnInterval_};
+        float spawnTimer_{0.0F};
+
+        std::uniform_real_distribution<float> spawnX_;
+        std::uniform_int_distribution<int> spawnType_{0, 2};
+        std::mt19937 randomEngine_{std::random_device{}()};
+    };
+}

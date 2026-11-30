@@ -5,7 +5,7 @@ module application;
 
 namespace shootemup {
     Application::Application()
-        : window_{"Shoot'em up", screenWidth_, screenHeight_},
+        : window_{"Shoot'em up", screenWidth_, screenHeight_}, spawner_{static_cast<float>(screenWidth_)},
           player_{screenWidth_, screenHeight_} {
     }
 
@@ -57,7 +57,7 @@ namespace shootemup {
             gameState_ = GameState::GameOver;
         }
         removeDeadObjects();
-        spawnEnemies(deltaSeconds);
+        spawner_.spawnEnemies(deltaSeconds, enemies_);
     }
 
     void Application::restart() {
@@ -67,8 +67,7 @@ namespace shootemup {
         player_ = Player{screenWidth_, screenHeight_};
         projectiles_.clear();
         enemies_.clear();
-        spawnTimer_ = 0.0F;
-        currentSpawnInterval_ = spawnInterval_;
+        spawner_.reset();
     }
 
     void Application::updatePlayer(float deltaSeconds) {
@@ -115,18 +114,6 @@ namespace shootemup {
         std::erase_if(enemies_, [](const Enemy &enemy) {
             return enemy.isOffScreen(screenHeight_) || enemy.isDestroyed();
         });
-    }
-
-    void Application::spawnEnemies(float deltaSeconds) {
-        spawnTimer_ += deltaSeconds;
-        if (spawnTimer_ > currentSpawnInterval_) {
-            const Vector2 startPosition{spawnX_(randomEngine_), -40.0F};
-            const EnemyType type{static_cast<EnemyType>(spawnType_(randomEngine_))};
-            enemies_.push_back(Enemy{startPosition, type});
-            spawnTimer_ = 0.0F;
-            currentSpawnInterval_ -= spawnIntervalDecrease_;
-            currentSpawnInterval_ = std::max(currentSpawnInterval_, minimumSpawnInterval_);
-        }
     }
 
     void Application::handleEnemiesPassed() {
