@@ -82,7 +82,7 @@ export namespace shootemup {
             projectiles_.clear();
             enemies_.clear();
             spawnTimer_ = 0.0F;
-
+            currentSpawnInterval_ = spawnInterval_;
         }
         void updatePlayer(float deltaSeconds) {
             const bool* keys{SDL_GetKeyboardState(nullptr)};
@@ -134,7 +134,8 @@ export namespace shootemup {
             spawnTimer_ += deltaSeconds;
             if (spawnTimer_ > currentSpawnInterval_) {
                 const Vector2 startPosition{spawnX_(randomEngine_), -40.0F};
-                enemies_.push_back(Enemy{startPosition});
+                const EnemyType type{static_cast<EnemyType>(spawnType_(randomEngine_))};
+                enemies_.push_back(Enemy{startPosition, type});
                 spawnTimer_ = 0.0F;
                 currentSpawnInterval_ -= spawnIntervalDecrease_;
                 currentSpawnInterval_ = std::max(currentSpawnInterval_, minimumSpawnInterval_);
@@ -176,6 +177,7 @@ export namespace shootemup {
 
         std::mt19937 randomEngine_{std::random_device{}()};
         std::uniform_real_distribution<float> spawnX_{0.0F, (static_cast<float> (screenWidth_ - 40.0F))};
+        std::uniform_int_distribution<int> spawnType_{0, 2};
 
         static constexpr float  spawnInterval_{1.0F};
         static constexpr int pointsPerEnemy_{10};
