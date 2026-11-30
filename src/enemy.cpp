@@ -1,0 +1,64 @@
+module enemy;
+
+namespace shootemup {
+
+    Enemy::Enemy(Vector2 position, EnemyType type) : position_{position} {
+        switch (type) {
+            case EnemyType::Small:
+                speed_ = smallSpeed_;
+                height_ = smallHeight_;
+                width_ = smallWidth_;
+                health_ = smallHealth_;
+                break;
+            case EnemyType::Medium:
+                speed_ = mediumSpeed_;
+                height_ = mediumHeight_;
+                width_ = mediumWidth_;
+                health_ = mediumHealth_;
+                break;
+            case EnemyType::Big:
+                speed_ = bigSpeed_;
+                height_ = bigHeight_;
+                width_ = bigWidth_;
+                health_ = bigHealth_;
+                break;
+        }
+    }
+
+    void Enemy::update(float deltaSeconds) {
+        position_.y += speed_ * deltaSeconds;
+    }
+
+    bool Enemy::isOffScreen(float screenHeight) const {
+        return position_.y > screenHeight;
+    }
+
+    float Enemy::getHeight() const {
+        return height_;
+    }
+
+    float Enemy::getWidth() const {
+        return width_;
+    }
+
+    float Enemy::getX() const {
+        return position_.x;
+    }
+
+    float Enemy::getY() const {
+        return position_.y;
+    }
+
+    Rectangle Enemy::getBounds() const {
+        Rectangle rectangle{position_.x, position_.y, width_, height_};
+        return rectangle;
+    }
+
+    void Enemy::destroy() {
+        destroyed_ = true;
+    }
+
+    bool Enemy::isDestroyed() const {
+        return destroyed_;
+    }
+}

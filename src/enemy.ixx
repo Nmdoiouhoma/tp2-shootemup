@@ -3,7 +3,6 @@ import vector2;
 import rectangle;
 
 export namespace shootemup {
-
     enum class EnemyType {
         Small,
         Medium,
@@ -11,66 +10,37 @@ export namespace shootemup {
     };
 
     class Enemy {
-        public:
-        explicit Enemy(Vector2 position, EnemyType type) : position_{position} {
-            switch (type) {
-                case EnemyType::Small:
-                    speed_ = smallSpeed_;
-                    height_ = smallHeight_;
-                    width_ = smallWidth_;
-                    break;
-                case EnemyType::Medium:
-                    speed_ = mediumSpeed_;
-                    height_ = mediumHeight_;
-                    width_ = mediumWidth_;
-                    break;
-                case EnemyType::Big:
-                    speed_ = bigSpeed_;
-                    height_ = bigHeight_;
-                    width_ = bigWidth_;
-                    break;
-            }
-        }
-        void update(float deltaSeconds) {
-            position_.y +=  speed_ * deltaSeconds;
-        }
+    public:
+        explicit Enemy(Vector2 position, EnemyType type);
 
-        bool isOffScreen(float screenHeight) const {
-            return position_.y > screenHeight;
-        }
+        void update(float deltaSeconds);
 
-        float getHeight() const {
-            return height_;
-        }
+        bool isOffScreen(float screenHeight) const;
 
-        float getWidth() const {
-            return width_;
-        }
-        float getX() const {
-            return position_.x;
-        }
-        float getY() const {
-            return position_.y;
-        }
+        float getHeight() const;
 
-        Rectangle getBounds() const {
-            Rectangle rectangle{position_.x, position_.y, width_, height_};
-            return rectangle;
-        }
+        float getWidth() const;
 
-        void destroy() {
-            destroyed_ = true;
-        }
+        float getX() const;
 
-        bool isDestroyed() const {
-            return destroyed_;
-        }
+        float getY() const;
 
-        private:
+        Rectangle getBounds() const;
+
+        void destroy();
+
+        bool isDestroyed() const;
+
+    private:
         Vector2 position_{0.0F, 0.0F};
         float height_{40.0F};
         float width_{40.0F};
         float speed_{0.0F};
+        int health_{};
+
+        static constexpr int smallHealth_{1};
+        static constexpr int mediumHealth_{2};
+        static constexpr int bigHealth_{3};
 
         static constexpr float smallSpeed_{150.0F};
         static constexpr float mediumSpeed_{70.0F};
