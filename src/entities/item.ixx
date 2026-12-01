@@ -5,6 +5,7 @@ import rectangle;
 export namespace shootemup {
     enum class ItemType {
         ExtraLife,
+        TripleShot,
     };
 
     class Item {

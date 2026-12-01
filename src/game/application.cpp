@@ -87,6 +87,9 @@ namespace shootemup {
                     session_.gainLife();
                     break;
                 }
+                case ItemType::TripleShot: {
+                    break;
+                }
             }
         }
 
@@ -127,7 +130,8 @@ namespace shootemup {
         }
 
         for (const auto &item: items_) {
-            window_.drawRectangle(item.getBounds(), red);
+            const auto color{item.getItemType() == ItemType::ExtraLife ? red : yellow};
+            window_.drawRectangle(item.getBounds(), color);
         }
 
         if (gameState_ == GameState::Playing) {
