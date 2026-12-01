@@ -69,7 +69,7 @@ namespace shootemup {
             projectile.update(deltaSeconds);
         }
         for (auto &enemy: enemies_) {
-            enemy.update(deltaSeconds);
+            enemy->update(deltaSeconds);
         }
     }
 
@@ -85,14 +85,14 @@ namespace shootemup {
         std::erase_if(projectiles_, [](const Projectile &projectile) {
             return projectile.isOffScreen() || projectile.isDestroyed();
         });
-        std::erase_if(enemies_, [](const Enemy &enemy) {
-            return enemy.isOffScreen(screenHeight_) || enemy.isDestroyed();
+        std::erase_if(enemies_, [](const auto &enemy) {
+            return enemy->isOffScreen(screenHeight_) || enemy->isDestroyed();
         });
     }
 
     void Application::handleEnemiesPassed() {
         for (const auto &enemy: enemies_) {
-            if (enemy.isOffScreen(screenHeight_)) {
+            if (enemy->isOffScreen(screenHeight_)) {
                 session_.loseLife();
             }
         }
@@ -105,7 +105,7 @@ namespace shootemup {
             window_.drawRectangle(projectile.getBounds());
         }
         for (const auto &enemy: enemies_) {
-            window_.drawRectangle(enemy.getBounds());
+            window_.drawRectangle(enemy->getBounds());
         }
 
         if (gameState_ == GameState::Playing) {

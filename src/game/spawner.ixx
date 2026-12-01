@@ -2,13 +2,16 @@ export module spawner;
 import std;
 import vector2;
 import enemy;
+import small_enemy;
+import medium_enemy;
+import big_enemy;
 
 export namespace shootemup {
     class Spawner {
     public:
         explicit Spawner(float screenWidth);
 
-        void spawnEnemies(float deltaSeconds, std::vector<Enemy> &enemies);
+        void spawnEnemies(float deltaSeconds, std::vector<std::unique_ptr<Enemy> > &enemies);
 
         void reset();
 

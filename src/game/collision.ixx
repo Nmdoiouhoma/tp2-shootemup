@@ -10,8 +10,9 @@ export namespace shootemup {
 
     class CollisionManager {
     public:
-        int handleProjectilesHitEnemies(std::vector<Projectile> &projectiles, std::vector<Enemy> &enemies);
+        int handleProjectilesHitEnemies(std::vector<Projectile> &projectiles,
+                                        std::vector<std::unique_ptr<Enemy> > &enemies);
 
-        bool isPlayerHit(const Player &player, std::vector<Enemy> &enemies) const;
+        bool isPlayerHit(const Player &player, std::vector<std::unique_ptr<Enemy> > &enemies) const;
     };
 }

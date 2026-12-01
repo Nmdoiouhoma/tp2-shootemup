@@ -1,29 +1,8 @@
 module enemy;
 namespace shootemup {
-    Enemy::Enemy(Vector2 position, EnemyType type) : position_{position} {
-        switch (type) {
-            case EnemyType::Small:
-                speed_ = smallSpeed_;
-                height_ = smallHeight_;
-                width_ = smallWidth_;
-                health_ = smallHealth_;
-                points_ = smallPoints_;
-                break;
-            case EnemyType::Medium:
-                speed_ = mediumSpeed_;
-                height_ = mediumHeight_;
-                width_ = mediumWidth_;
-                health_ = mediumHealth_;
-                points_ = mediumPoints_;
-                break;
-            case EnemyType::Big:
-                speed_ = bigSpeed_;
-                height_ = bigHeight_;
-                width_ = bigWidth_;
-                health_ = bigHealth_;
-                points_ = bigPoints_;
-                break;
-        }
+    Enemy::Enemy(Vector2 position, EnemyStats stats) : position_{position}, height_{stats.height}, width_{stats.width},
+                                                       speed_{stats.speed}, health_{stats.health},
+                                                       points_{stats.points} {
     }
 
     void Enemy::update(float deltaSeconds) {

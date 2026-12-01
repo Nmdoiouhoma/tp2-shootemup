@@ -51,7 +51,8 @@ export namespace shootemup {
         GameSession session_;
         Input input_;
         std::vector<Projectile> projectiles_{};
-        std::vector<Enemy> enemies_;
+        std::vector<std::unique_ptr<Enemy> > enemies_;
+
         bool isRunning_{true};
         std::chrono::steady_clock::time_point previousTime_{std::chrono::steady_clock::now()};
         CollisionManager collisionManager_{};
