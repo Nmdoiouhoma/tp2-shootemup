@@ -23,8 +23,8 @@ namespace shootemup {
         SDL_RenderClear(renderer_.get());
     }
 
-    void Window::drawRectangle(shootemup::Rectangle rectangle) {
-        SDL_SetRenderDrawColor(renderer_.get(), 255, 255, 255, 255);
+    void Window::drawRectangle(shootemup::Rectangle rectangle, Color color) {
+        SDL_SetRenderDrawColor(renderer_.get(), color.red, color.green, color.blue, color.alpha);
         const SDL_FRect sdlRectangle{rectangle.x, rectangle.y, rectangle.width, rectangle.height};
         SDL_RenderFillRect(renderer_.get(), &sdlRectangle);
     }

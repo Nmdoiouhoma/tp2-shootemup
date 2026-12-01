@@ -127,7 +127,7 @@ namespace shootemup {
         }
 
         for (const auto &item: items_) {
-            window_.drawRectangle(item.getBounds());
+            window_.drawRectangle(item.getBounds(), red);
         }
 
         if (gameState_ == GameState::Playing) {

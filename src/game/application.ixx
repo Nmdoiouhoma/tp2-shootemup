@@ -12,6 +12,7 @@ import session;
 import input;
 import item;
 import item_spawner;
+import color;
 
 export namespace shootemup {
     enum class GameState {
