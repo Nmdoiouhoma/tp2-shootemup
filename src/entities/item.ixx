@@ -11,7 +11,7 @@ export namespace shootemup {
     public:
         explicit Item(Vector2 position, ItemType type);
 
-        void update(float deltaTime);
+        void update(float deltaSeconds);
 
         Rectangle getBounds() const;
 
@@ -27,8 +27,8 @@ export namespace shootemup {
         Vector2 position_{0.0F, 0.0F};
         ItemType type_{};
         bool destroyed_{false};
-        float speed_{100.0F};
-        float width_{20.0F};
-        float height_{20.0F};
+        static constexpr float speed_{100.0F};
+        static constexpr float width_{20.0F};
+        static constexpr float height_{20.0F};
     };
 }

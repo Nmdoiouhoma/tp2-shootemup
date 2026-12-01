@@ -54,6 +54,10 @@ namespace shootemup {
         return destroyed_;
     }
 
+    void Enemy::moveHorizontally(float distance) {
+        position_.x += distance;
+    }
+
     void Enemy::hit() {
         health_--;
 

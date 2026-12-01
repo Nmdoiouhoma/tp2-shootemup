@@ -86,7 +86,7 @@ namespace shootemup {
             return projectile.isOffScreen() || projectile.isDestroyed();
         });
         std::erase_if(enemies_, [](const auto &enemy) {
-            return enemy->isOffScreen(screenHeight_) || enemy->isDestroyed();
+            return enemy->isOffScreen(screenHeight_) || enemy-> isDestroyed();
         });
     }
 
