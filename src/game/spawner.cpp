@@ -1,7 +1,8 @@
 module spawner;
 
 namespace shootemup {
-    Spawner::Spawner(float screenWidth) : spawnX_{0.0F, screenWidth - Enemy::getMaxWidth()} {}
+    Spawner::Spawner(float screenWidth) : spawnX_{0.0F, screenWidth - Enemy::getMaxWidth()} {
+    }
 
     void Spawner::spawnEnemies(float deltaSeconds, std::vector<Enemy> &enemies) {
         spawnTimer_ += deltaSeconds;

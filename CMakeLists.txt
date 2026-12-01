@@ -29,8 +29,8 @@ find_package(SDL3 REQUIRED CONFIG)
 
 #######################################################
 # Modules (.ixx), fichiers d'implémentation (.cpp hors main.cpp) et tests
-file(GLOB PROJECT_FILES CONFIGURE_DEPENDS "${SRC_DIR}/*.ixx")
-file(GLOB PROJECT_IMPLEMENTATION_FILES CONFIGURE_DEPENDS "${SRC_DIR}/*.cpp")
+file(GLOB_RECURSE PROJECT_FILES CONFIGURE_DEPENDS "${SRC_DIR}/*.ixx")
+file(GLOB_RECURSE PROJECT_IMPLEMENTATION_FILES CONFIGURE_DEPENDS "${SRC_DIR}/*.cpp")
 list(REMOVE_ITEM PROJECT_IMPLEMENTATION_FILES "${SRC_DIR}/main.cpp")
 file(GLOB TEST_FILES CONFIGURE_DEPENDS "${TESTS_DIR}/*.cpp")
 

@@ -28,7 +28,9 @@ export namespace shootemup {
         int getPoints() const;
 
         static float getMaxWidth();
+
         static float getMaxHeight();
+
         Rectangle getBounds() const;
 
         void destroy();
