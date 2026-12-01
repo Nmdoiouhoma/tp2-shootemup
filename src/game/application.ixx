@@ -10,6 +10,8 @@ import collision;
 import spawner;
 import session;
 import input;
+import item;
+import item_spawner;
 
 export namespace shootemup {
     enum class GameState {
@@ -57,5 +59,8 @@ export namespace shootemup {
         std::chrono::steady_clock::time_point previousTime_{std::chrono::steady_clock::now()};
         CollisionManager collisionManager_{};
         GameState gameState_{GameState::Playing};
+        std::vector<Item> items_{};
+        ItemSpawner itemSpawner_{};
+
     };
 }

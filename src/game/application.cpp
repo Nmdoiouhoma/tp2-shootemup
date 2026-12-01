@@ -57,6 +57,7 @@ namespace shootemup {
         projectiles_.clear();
         enemies_.clear();
         spawner_.reset();
+        items_.clear();
     }
 
     void Application::updatePlayer(float deltaSeconds) {
@@ -71,11 +72,14 @@ namespace shootemup {
         for (auto &enemy: enemies_) {
             enemy->update(deltaSeconds);
         }
+        for (auto& item : items_)
+            item.update(deltaSeconds);
     }
 
     void Application::handleCollisions() {
         const int earnedPoints{collisionManager_.handleProjectilesHitEnemies(projectiles_, enemies_)};
         session_.addPoints(earnedPoints);
+        itemSpawner_.dropItems(enemies_, items_);
         if (collisionManager_.isPlayerHit(player_, enemies_)) {
             session_.loseLife();
         }
@@ -87,6 +91,10 @@ namespace shootemup {
         });
         std::erase_if(enemies_, [](const auto &enemy) {
             return enemy->isOffScreen(screenHeight_) || enemy-> isDestroyed();
+        });
+
+        std::erase_if(items_, [](const auto &item) {
+            return item.isOffScreen(screenHeight_) || item.isDestroyed();
         });
     }
 
@@ -106,6 +114,10 @@ namespace shootemup {
         }
         for (const auto &enemy: enemies_) {
             window_.drawRectangle(enemy->getBounds());
+        }
+
+        for (const auto &item: items_) {
+            window_.drawRectangle(item.getBounds());
         }
 
         if (gameState_ == GameState::Playing) {
