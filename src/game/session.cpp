@@ -25,4 +25,8 @@ namespace shootemup {
     int GameSession::getLives() const {
         return lives_;
     }
+
+    void GameSession::gainLife() {
+        lives_ = std::min(lives_ + 1, maximumLives_);
+    }
 }

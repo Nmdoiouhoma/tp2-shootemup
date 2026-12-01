@@ -17,8 +17,11 @@ export namespace shootemup {
 
         void reset();
 
+        void gainLife();
+
     private:
         static constexpr int startingLives_{3};
+        static constexpr int maximumLives_{5};
         int lives_{startingLives_};
         int score_{0};
     };

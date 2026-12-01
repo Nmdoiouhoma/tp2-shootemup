@@ -80,6 +80,16 @@ namespace shootemup {
         const int earnedPoints{collisionManager_.handleProjectilesHitEnemies(projectiles_, enemies_)};
         session_.addPoints(earnedPoints);
         itemSpawner_.dropItems(enemies_, items_);
+        const auto collectedTypes{collisionManager_.collectItems(player_, items_)};
+        for (const auto &type: collectedTypes) {
+            switch (type) {
+                case ItemType::ExtraLife: {
+                    session_.gainLife();
+                    break;
+                }
+            }
+        }
+
         if (collisionManager_.isPlayerHit(player_, enemies_)) {
             session_.loseLife();
         }

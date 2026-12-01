@@ -51,4 +51,15 @@ namespace shootemup {
         }
         return false;
     }
+
+    std::vector<ItemType> CollisionManager::collectItems(const Player &player, std::vector<Item> &items) {
+        std::vector<ItemType> collectedTypes{};
+        for (auto &item: items) {
+            if (intersects(item.getBounds(), player.getBounds()) && !item.isDestroyed()) {
+                item.destroy();
+                collectedTypes.push_back(item.getItemType());
+            }
+        }
+        return collectedTypes;
+    }
 }

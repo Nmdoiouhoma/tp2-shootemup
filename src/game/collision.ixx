@@ -4,6 +4,7 @@ import player;
 import projectile;
 import enemy;
 import rectangle;
+import item;
 
 export namespace shootemup {
     bool intersects(Rectangle first, Rectangle second);
@@ -14,5 +15,7 @@ export namespace shootemup {
                                         std::vector<std::unique_ptr<Enemy> > &enemies);
 
         bool isPlayerHit(const Player &player, std::vector<std::unique_ptr<Enemy> > &enemies) const;
+
+        std::vector<ItemType> collectItems(const Player &player, std::vector<Item> &items);
     };
 }
