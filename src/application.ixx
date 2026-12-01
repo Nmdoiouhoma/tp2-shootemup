@@ -45,7 +45,7 @@ export namespace shootemup {
         static constexpr int screenWidth_{800};
         static constexpr int screenHeight_{600};
         SdlContext sdlContext_;
-        window::Window window_;
+        Window window_;
         Spawner spawner_;
         Player player_;
         GameSession session_;

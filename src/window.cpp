@@ -2,7 +2,7 @@ module;
 #include <SDL3/SDL.h>
 module window;
 
-namespace window {
+namespace shootemup {
     Window::Window(std::string_view title, int width, int height)
         : window_{
               SDL_CreateWindow(std::string{title}.c_str(), width, height, SDL_WINDOW_FULLSCREEN), &SDL_DestroyWindow

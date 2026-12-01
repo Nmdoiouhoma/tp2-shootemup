@@ -5,14 +5,14 @@ export module window;
 import std;
 import rectangle;
 
-export namespace window {
+export namespace shootemup {
     class Window {
     public:
         Window(std::string_view title, int width, int height);
 
         void clear();
 
-        void drawRectangle(shootemup::Rectangle rectangle);
+        void drawRectangle(Rectangle rectangle);
 
         void drawText(std::string_view text, float x, float y, float scale);
 
