@@ -47,6 +47,8 @@ export namespace shootemup {
 
         static constexpr int screenWidth_{800};
         static constexpr int screenHeight_{600};
+        static constexpr float tripleShotSpacing_{15.0F};
+
         SdlContext sdlContext_;
         Window window_;
         Spawner spawner_;

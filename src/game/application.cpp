@@ -32,6 +32,13 @@ namespace shootemup {
             const float projectileY{player_.getY()};
             const Vector2 startPosition{projectileX, projectileY};
             projectiles_.push_back(Projectile{startPosition});
+
+            if (player_.hasTripleShot()) {
+                const Vector2 leftPosition{projectileX - tripleShotSpacing_, projectileY};
+                const Vector2 rightPosition{projectileX + tripleShotSpacing_, projectileY};
+                projectiles_.push_back(Projectile{leftPosition});
+                projectiles_.push_back(Projectile{rightPosition});
+            }
         }
         if (input_.restartPressed() && gameState_ == GameState::GameOver) {
             restart();
@@ -88,6 +95,7 @@ namespace shootemup {
                     break;
                 }
                 case ItemType::TripleShot: {
+                    player_.activateTripleShot();
                     break;
                 }
             }

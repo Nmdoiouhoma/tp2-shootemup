@@ -33,10 +33,19 @@ namespace shootemup {
         const float dx{speed_ * directionX * deltaSeconds};
         const float dy{speed_ * directionY * deltaSeconds};
         move(dx, dy);
+        tripleShotTimer_ = std::max(tripleShotTimer_ - deltaSeconds, 0.0F);
     }
 
     Rectangle Player::getBounds() const {
         Rectangle rectangle{position_.x, position_.y, width_, height_};
         return rectangle;
+    }
+
+    void Player::activateTripleShot() {
+        tripleShotTimer_ = tripleShotDuration_;
+    }
+
+    bool Player::hasTripleShot() const {
+        return tripleShotTimer_ > 0.0F;
     }
 }
