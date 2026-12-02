@@ -14,8 +14,6 @@ export namespace shootemup {
 
         void clear();
 
-        void drawRectangle(Rectangle rectangle, Color color = white);
-
         void drawText(std::string_view text, float x, float y, float scale);
 
         void present();

@@ -19,19 +19,13 @@ namespace shootemup {
     }
 
     void Window::clear() {
-        SDL_SetRenderDrawColor(renderer_.get(), 0, 0, 0, 255);
+        SDL_SetRenderDrawColor(renderer_.get(), black.red, black.green, black.blue, black.alpha);
         SDL_RenderClear(renderer_.get());
-    }
-
-    void Window::drawRectangle(shootemup::Rectangle rectangle, Color color) {
-        SDL_SetRenderDrawColor(renderer_.get(), color.red, color.green, color.blue, color.alpha);
-        const SDL_FRect sdlRectangle{rectangle.x, rectangle.y, rectangle.width, rectangle.height};
-        SDL_RenderFillRect(renderer_.get(), &sdlRectangle);
     }
 
     void Window::drawText(std::string_view text, float x, float y, float scale) {
         SDL_SetRenderScale(renderer_.get(), scale, scale);
-        SDL_SetRenderDrawColor(renderer_.get(), 255, 255, 255, 255);
+        SDL_SetRenderDrawColor(renderer_.get(), white.red, white.green, white.blue, white.alpha);
         SDL_RenderDebugText(renderer_.get(), x / scale, y / scale, std::string{text}.c_str());
         SDL_SetRenderScale(renderer_.get(), 1.0F, 1.0F);
     }
