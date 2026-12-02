@@ -4,6 +4,7 @@ module;
 export module window;
 import std;
 import rectangle;
+import texture;
 import color;
 
 export namespace shootemup {
@@ -20,6 +21,10 @@ export namespace shootemup {
         void present();
 
         float textWidth(std::string_view text, float scale);
+
+        Texture loadTexture(const std::string &fileName);
+
+        void drawTexture(const Texture &texture, Rectangle rectangle);
 
     private:
         std::unique_ptr<SDL_Window, decltype(&SDL_DestroyWindow)> window_;

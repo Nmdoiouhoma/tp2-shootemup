@@ -43,4 +43,14 @@ namespace shootemup {
     float Window::textWidth(std::string_view text, float scale) {
         return SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE * scale * static_cast<float>(text.size());
     }
+
+    Texture Window::loadTexture(const std::string &fileName) {
+        const std::string fullPath{std::string{ SDL_GetBasePath()} + "assets/" + fileName};
+        return Texture{renderer_.get(), fullPath};
+    }
+
+    void Window::drawTexture(const Texture &texture, Rectangle rectangle) {
+        const SDL_FRect sdlRectangle{rectangle.x, rectangle.y, rectangle.width, rectangle.height};
+        SDL_RenderTexture(renderer_.get(), texture.get(), nullptr, &sdlRectangle);
+    }
 }

@@ -14,6 +14,7 @@ export namespace shootemup {
     class Enemy {
     protected:
         explicit Enemy(Vector2 position, EnemyStats stats);
+
         void moveHorizontally(float distance);
 
     public:

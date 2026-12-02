@@ -48,6 +48,10 @@ target_sources(${PROJECT_NAME}
 compile_options(${PROJECT_NAME})
 target_link_libraries(${PROJECT_NAME} SDL3::SDL3)
 
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/assets $<TARGET_FILE_DIR:${PROJECT_NAME}>/assets)
+
 #######################################################
 # Tests unitaires
 include(cmake/catch2.cmake)

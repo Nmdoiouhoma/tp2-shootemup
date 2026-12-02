@@ -1,13 +1,17 @@
-//
-// Created by Mdoiouhoma Nakib  on 02/12/2026.
-//
+module;
+#include <SDL3/SDL.h>
 
-#ifndef SHOOTEMUP_TEXTURE_H
-#define SHOOTEMUP_TEXTURE_H
+export module texture;
+import std;
 
+export namespace shootemup {
+    class Texture {
+    public:
+        Texture(SDL_Renderer *renderer, const std::string &path);
 
-class texture {
-};
+        SDL_Texture *get() const;
 
-
-#endif //SHOOTEMUP_TEXTURE_H
+    private:
+        std::unique_ptr<SDL_Texture, decltype(&SDL_DestroyTexture)> texture_;
+    };
+}

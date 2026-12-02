@@ -6,6 +6,7 @@ export namespace shootemup {
     class SmallEnemy : public Enemy {
     public:
         explicit SmallEnemy(Vector2 position);
+
         void update(float deltaSeconds) override;
 
     private:

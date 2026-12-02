@@ -13,6 +13,7 @@ import input;
 import item;
 import item_spawner;
 import color;
+import texture;
 
 export namespace shootemup {
     enum class GameState {
@@ -64,6 +65,6 @@ export namespace shootemup {
         GameState gameState_{GameState::Playing};
         std::vector<Item> items_{};
         ItemSpawner itemSpawner_{};
-
+        Texture playerTexture_;
     };
 }

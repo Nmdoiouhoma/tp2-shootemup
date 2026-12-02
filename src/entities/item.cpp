@@ -16,7 +16,7 @@ namespace shootemup {
         return destroyed_;
     }
 
-    ItemType Item::getItemType() const{
+    ItemType Item::getItemType() const {
         return type_;
     }
 

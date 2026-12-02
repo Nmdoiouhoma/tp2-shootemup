@@ -3,7 +3,7 @@ module application;
 namespace shootemup {
     Application::Application()
         : window_{"Shoot'em up", screenWidth_, screenHeight_}, spawner_{static_cast<float>(screenWidth_)},
-          player_{screenWidth_, screenHeight_} {
+          player_{screenWidth_, screenHeight_}, playerTexture_{window_.loadTexture("player.png")} {
     }
 
     void Application::run() {
@@ -79,7 +79,7 @@ namespace shootemup {
         for (auto &enemy: enemies_) {
             enemy->update(deltaSeconds);
         }
-        for (auto& item : items_)
+        for (auto &item: items_)
             item.update(deltaSeconds);
     }
 
@@ -111,7 +111,7 @@ namespace shootemup {
             return projectile.isOffScreen() || projectile.isDestroyed();
         });
         std::erase_if(enemies_, [](const auto &enemy) {
-            return enemy->isOffScreen(screenHeight_) || enemy-> isDestroyed();
+            return enemy->isOffScreen(screenHeight_) || enemy->isDestroyed();
         });
 
         std::erase_if(items_, [](const auto &item) {
@@ -129,7 +129,8 @@ namespace shootemup {
 
     void Application::render() {
         window_.clear();
-        window_.drawRectangle(player_.getBounds());
+        window_.drawTexture(playerTexture_, player_.getBounds());
+
         for (const auto &projectile: projectiles_) {
             window_.drawRectangle(projectile.getBounds());
         }
