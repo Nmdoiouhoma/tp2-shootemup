@@ -4,13 +4,18 @@ namespace shootemup {
     Application::Application()
         : window_{"Shoot'em up", screenWidth_, screenHeight_}, spawner_{static_cast<float>(screenWidth_)},
           player_{screenWidth_, screenHeight_}, playerTexture_{window_.loadTexture("player.png")},
-          backgroundTexture_{window_.loadTexture("background.png")}, projectileTexture_{
-              window_.loadTexture("projectile.png")
-          }, extraLifeTexture_{window_.loadTexture("extra_life.png")},
+          backgroundTexture_{window_.loadTexture("background.png")},
+          projectileTexture_{window_.loadTexture("projectile.png")},
+          extraLifeTexture_{window_.loadTexture("extra_life.png")},
           tripleShotTexture_{window_.loadTexture("triple_shot.png")},
           smallEnemyTexture_{window_.loadTexture("small_enemy.png")},
           mediumEnemyTexture_{window_.loadTexture("medium_enemy.png")},
-          bigEnemyTexture_{window_.loadTexture(("big_enemy.png"))} {
+          bigEnemyTexture_{window_.loadTexture("big_enemy.png")},
+          shieldTexture_{window_.loadTexture("shield.png")},
+          fiveShotTexture_{window_.loadTexture("five_shot.png")},
+          speedTexture_{window_.loadTexture("speed.png")},
+          bombTexture_{window_.loadTexture("bomb.png")},
+          slowTexture_{window_.loadTexture("slow.png")} {
     }
 
     void Application::run() {
@@ -46,6 +51,13 @@ namespace shootemup {
                 projectiles_.push_back(Projectile{leftPosition});
                 projectiles_.push_back(Projectile{rightPosition});
             }
+
+            if (player_.hasFiveShot()) {
+                for (const float offset: {-2.0F, -1.0F, 1.0F, 2.0F}) {
+                    const Vector2 position{projectileX + offset * tripleShotSpacing_, projectileY};
+                    projectiles_.push_back(Projectile{position});
+                }
+            }
         }
         if (input_.restartPressed() && gameState_ == GameState::GameOver) {
             restart();
@@ -72,6 +84,7 @@ namespace shootemup {
         enemies_.clear();
         spawner_.reset();
         items_.clear();
+        slowTimer_ = 0.0F;
     }
 
     void Application::updatePlayer(float deltaSeconds) {
@@ -83,8 +96,10 @@ namespace shootemup {
         for (auto &projectile: projectiles_) {
             projectile.update(deltaSeconds);
         }
+        slowTimer_ = std::max(slowTimer_ - deltaSeconds, 0.0F);
+        const float enemyDeltaSeconds{slowTimer_ > 0.0F ? deltaSeconds * slowFactor_ : deltaSeconds};
         for (auto &enemy: enemies_) {
-            enemy->update(deltaSeconds);
+            enemy->update(enemyDeltaSeconds);
         }
         for (auto &item: items_)
             item.update(deltaSeconds);
@@ -105,10 +120,33 @@ namespace shootemup {
                     player_.activateTripleShot();
                     break;
                 }
+                case ItemType::Shield: {
+                    player_.activateShield();
+                    break;
+                }
+                case ItemType::FiveShot: {
+                    player_.activateFiveShot();
+                    break;
+                }
+                case ItemType::Speed: {
+                    player_.activateSpeed();
+                    break;
+                }
+                case ItemType::Slow: {
+                    slowTimer_ = slowDuration_;
+                    break;
+                }
+                case ItemType::Bomb: {
+                    for (auto &enemy: enemies_) {
+                        session_.addPoints(enemy->getPoints());
+                        enemy->destroy();
+                    }
+                    break;
+                }
             }
         }
 
-        if (collisionManager_.isPlayerHit(player_, enemies_)) {
+        if (collisionManager_.isPlayerHit(player_, enemies_) && !player_.hasShield()) {
             session_.loseLife();
         }
     }
@@ -134,6 +172,33 @@ namespace shootemup {
         }
     }
 
+    const Texture &Application::itemTexture(ItemType type) const {
+        switch (type) {
+            case ItemType::ExtraLife: {
+                return extraLifeTexture_;
+            }
+            case ItemType::TripleShot: {
+                return tripleShotTexture_;
+            }
+            case ItemType::Shield: {
+                return shieldTexture_;
+            }
+            case ItemType::FiveShot: {
+                return fiveShotTexture_;
+            }
+            case ItemType::Speed: {
+                return speedTexture_;
+            }
+            case ItemType::Bomb: {
+                return bombTexture_;
+            }
+            case ItemType::Slow: {
+                return slowTexture_;
+            }
+        }
+        return extraLifeTexture_;
+    }
+
     void Application::render() {
         window_.clear();
         const Rectangle screen{0.0F, 0.0F, static_cast<float>(screenWidth_), static_cast<float>(screenHeight_)};
@@ -144,7 +209,7 @@ namespace shootemup {
             window_.drawTexture(projectileTexture_, projectile.getBounds());
         }
 
-        for (const auto& enemy : enemies_) {
+        for (const auto &enemy: enemies_) {
             switch (enemy->getSprite()) {
                 case EnemySprite::Small: {
                     window_.drawTexture(smallEnemyTexture_, enemy->getBounds());
@@ -162,8 +227,7 @@ namespace shootemup {
         }
 
         for (const auto &item: items_) {
-            const Texture &texture{item.getItemType() == ItemType::ExtraLife ? extraLifeTexture_ : tripleShotTexture_};
-            window_.drawTexture(texture, item.getBounds());
+            window_.drawTexture(itemTexture(item.getItemType()), item.getBounds());
         }
 
         if (gameState_ == GameState::Playing) {

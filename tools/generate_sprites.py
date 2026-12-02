@@ -24,7 +24,7 @@ PALETTE = {
     "D": (110, 115, 135, 255),   # coque sombre
     "C": (60, 220, 255, 255),    # cyan (cockpit, tirs)
     "W": (255, 255, 255, 255),   # blanc
-    "O": (255, 150, 30, 255),    # orange (flamme)
+    "O": (255, 150, 30, 255),    # orange (flamme, bonus vitesse)
     "o": (255, 220, 80, 255),    # jaune orangé (cœur de la flamme)
     "G": (90, 200, 90, 255),     # vert (petit ennemi)
     "P": (160, 90, 210, 255),    # violet (ennemi moyen)
@@ -32,6 +32,9 @@ PALETTE = {
     "b": (120, 40, 35, 255),     # rouge brique sombre
     "Y": (240, 220, 40, 255),    # jaune (yeux, bonus tir triple)
     "R": (220, 40, 40, 255),     # rouge (bonus vie)
+    "K": (70, 70, 80, 255),      # gris foncé (bombe)
+    "M": (240, 90, 200, 255),    # magenta (bonus tir à 5)
+    "V": (120, 160, 255, 255),   # bleu lavande (bonus ralenti)
 }
 
 # Vaisseau du joueur : 10 × 10 pixels, agrandi 5 fois → 50 × 50
@@ -110,6 +113,51 @@ TRIPLE_SHOT = [
     "YYYYY",
 ]
 
+# Bonus bouclier (écusson) : 5 × 5, agrandi 4 fois → 20 × 20
+SHIELD = [
+    "CCCCC",
+    "CWCWC",
+    "CCWCC",
+    ".CCC.",
+    "..C..",
+]
+
+# Bonus tir à 5 (cinq traits en éventail) : 5 × 5, agrandi 4 fois → 20 × 20
+FIVE_SHOT = [
+    "M.M.M",
+    "MMMMM",
+    ".MMM.",
+    "..M..",
+    "MMMMM",
+]
+
+# Bonus vitesse (double flèche vers le haut) : 5 × 5, agrandi 4 fois → 20 × 20
+SPEED = [
+    "..O..",
+    ".OOO.",
+    "O.O.O",
+    ".OOO.",
+    "O.O.O",
+]
+
+# Bonus bombe (boule avec mèche) : 5 × 5, agrandi 4 fois → 20 × 20
+BOMB = [
+    "...Y.",
+    "..K..",
+    ".KKK.",
+    "KKWKK",
+    ".KKK.",
+]
+
+# Bonus ralenti (sablier) : 5 × 5, agrandi 4 fois → 20 × 20
+SLOW = [
+    "VVVVV",
+    ".VWV.",
+    "..V..",
+    ".VWV.",
+    "VVVVV",
+]
+
 # Nom du fichier, grille, facteur d'agrandissement
 SPRITES = [
     ("player.png", PLAYER, 5),
@@ -119,6 +167,11 @@ SPRITES = [
     ("projectile.png", PROJECTILE, 5),
     ("extra_life.png", EXTRA_LIFE, 4),
     ("triple_shot.png", TRIPLE_SHOT, 4),
+    ("shield.png", SHIELD, 4),
+    ("five_shot.png", FIVE_SHOT, 4),
+    ("speed.png", SPEED, 4),
+    ("bomb.png", BOMB, 4),
+    ("slow.png", SLOW, 4),
 ]
 
 # Fond étoilé : 160 × 120 pixels, agrandi 5 fois → 800 × 600

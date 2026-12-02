@@ -30,10 +30,14 @@ namespace shootemup {
     }
 
     void Player::update(float directionX, float directionY, float deltaSeconds) {
-        const float dx{speed_ * directionX * deltaSeconds};
-        const float dy{speed_ * directionY * deltaSeconds};
+        const float currentSpeed{hasSpeed() ? speed_ * speedBoost_ : speed_};
+        const float dx{currentSpeed * directionX * deltaSeconds};
+        const float dy{currentSpeed * directionY * deltaSeconds};
         move(dx, dy);
         tripleShotTimer_ = std::max(tripleShotTimer_ - deltaSeconds, 0.0F);
+        shieldTimer_ = std::max(shieldTimer_ - deltaSeconds, 0.0F);
+        fiveShotTimer_ = std::max(fiveShotTimer_ - deltaSeconds, 0.0F);
+        speedTimer_ = std::max(speedTimer_ - deltaSeconds, 0.0F);
     }
 
     Rectangle Player::getBounds() const {
@@ -47,5 +51,29 @@ namespace shootemup {
 
     bool Player::hasTripleShot() const {
         return tripleShotTimer_ > 0.0F;
+    }
+
+    void Player::activateShield() {
+        shieldTimer_ = shieldDuration_;
+    }
+
+    bool Player::hasShield() const {
+        return shieldTimer_ > 0.0F;
+    }
+
+    void Player::activateFiveShot() {
+        fiveShotTimer_ = fiveShotDuration_;
+    }
+
+    bool Player::hasFiveShot() const {
+        return fiveShotTimer_ > 0.0F;
+    }
+
+    void Player::activateSpeed() {
+        speedTimer_ = speedDuration_;
+    }
+
+    bool Player::hasSpeed() const {
+        return speedTimer_ > 0.0F;
     }
 }

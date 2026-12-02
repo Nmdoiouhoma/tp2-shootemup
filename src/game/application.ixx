@@ -46,9 +46,13 @@ export namespace shootemup {
 
         void render();
 
+        const Texture &itemTexture(ItemType type) const;
+
         static constexpr int screenWidth_{800};
         static constexpr int screenHeight_{600};
         static constexpr float tripleShotSpacing_{15.0F};
+        static constexpr float slowDuration_{5.0F};
+        static constexpr float slowFactor_{0.5F};
 
         SdlContext sdlContext_;
         Window window_;
@@ -65,6 +69,7 @@ export namespace shootemup {
         GameState gameState_{GameState::Playing};
         std::vector<Item> items_{};
         ItemSpawner itemSpawner_{};
+        float slowTimer_{0.0F};
         Texture playerTexture_;
         Texture backgroundTexture_;
         Texture projectileTexture_;
@@ -73,5 +78,10 @@ export namespace shootemup {
         Texture smallEnemyTexture_;
         Texture mediumEnemyTexture_;
         Texture bigEnemyTexture_;
+        Texture shieldTexture_;
+        Texture fiveShotTexture_;
+        Texture speedTexture_;
+        Texture bombTexture_;
+        Texture slowTexture_;
     };
 }

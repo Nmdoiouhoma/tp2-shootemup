@@ -6,6 +6,11 @@ export namespace shootemup {
     enum class ItemType {
         ExtraLife,
         TripleShot,
+        Shield,
+        FiveShot,
+        Speed,
+        Bomb,
+        Slow,
     };
 
     class Item {
