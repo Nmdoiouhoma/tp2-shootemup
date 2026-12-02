@@ -3,12 +3,19 @@ import vector2;
 import rectangle;
 
 export namespace shootemup {
+    enum class EnemySprite {
+        Small,
+        Medium,
+        Big,
+    };
+
     struct EnemyStats {
         float width;
         float height;
         float speed;
         int health;
         int points;
+        EnemySprite sprite;
     };
 
     class Enemy {
@@ -49,6 +56,8 @@ export namespace shootemup {
         static constexpr float maxWidth_{60.0F};
         static constexpr float maxHeight_{60.0F};
 
+        EnemySprite getSprite() const;
+
     private:
         Vector2 position_{0.0F, 0.0F};
         float height_{};
@@ -57,5 +66,6 @@ export namespace shootemup {
         int health_{};
         int points_{};
         bool destroyed_{false};
+        EnemySprite sprite_{};
     };
 }

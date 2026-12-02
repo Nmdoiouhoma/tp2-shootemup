@@ -2,7 +2,7 @@ module enemy;
 namespace shootemup {
     Enemy::Enemy(Vector2 position, EnemyStats stats) : position_{position}, height_{stats.height}, width_{stats.width},
                                                        speed_{stats.speed}, health_{stats.health},
-                                                       points_{stats.points} {
+                                                       points_{stats.points}, sprite_{stats.sprite} {
     }
 
     void Enemy::update(float deltaSeconds) {
@@ -64,5 +64,9 @@ namespace shootemup {
         if (health_ <= 0) {
             destroy();
         }
+    }
+
+    EnemySprite Enemy::getSprite() const {
+        return sprite_;
     }
 }

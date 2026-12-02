@@ -3,7 +3,14 @@ module application;
 namespace shootemup {
     Application::Application()
         : window_{"Shoot'em up", screenWidth_, screenHeight_}, spawner_{static_cast<float>(screenWidth_)},
-          player_{screenWidth_, screenHeight_}, playerTexture_{window_.loadTexture("player.png")} {
+          player_{screenWidth_, screenHeight_}, playerTexture_{window_.loadTexture("player.png")},
+          backgroundTexture_{window_.loadTexture("background.png")}, projectileTexture_{
+              window_.loadTexture("projectile.png")
+          }, extraLifeTexture_{window_.loadTexture("extra_life.png")},
+          tripleShotTexture_{window_.loadTexture("triple_shot.png")},
+          smallEnemyTexture_{window_.loadTexture("small_enemy.png")},
+          mediumEnemyTexture_{window_.loadTexture("medium_enemy.png")},
+          bigEnemyTexture_{window_.loadTexture(("big_enemy.png"))} {
     }
 
     void Application::run() {
@@ -129,18 +136,34 @@ namespace shootemup {
 
     void Application::render() {
         window_.clear();
+        const Rectangle screen{0.0F, 0.0F, static_cast<float>(screenWidth_), static_cast<float>(screenHeight_)};
+        window_.drawTexture(backgroundTexture_, screen);
         window_.drawTexture(playerTexture_, player_.getBounds());
 
         for (const auto &projectile: projectiles_) {
-            window_.drawRectangle(projectile.getBounds());
+            window_.drawTexture(projectileTexture_, projectile.getBounds());
         }
-        for (const auto &enemy: enemies_) {
-            window_.drawRectangle(enemy->getBounds());
+
+        for (const auto& enemy : enemies_) {
+            switch (enemy->getSprite()) {
+                case EnemySprite::Small: {
+                    window_.drawTexture(smallEnemyTexture_, enemy->getBounds());
+                    break;
+                }
+                case EnemySprite::Medium: {
+                    window_.drawTexture(mediumEnemyTexture_, enemy->getBounds());
+                    break;
+                }
+                case EnemySprite::Big: {
+                    window_.drawTexture(bigEnemyTexture_, enemy->getBounds());
+                    break;
+                }
+            }
         }
 
         for (const auto &item: items_) {
-            const auto color{item.getItemType() == ItemType::ExtraLife ? red : yellow};
-            window_.drawRectangle(item.getBounds(), color);
+            const Texture &texture{item.getItemType() == ItemType::ExtraLife ? extraLifeTexture_ : tripleShotTexture_};
+            window_.drawTexture(texture, item.getBounds());
         }
 
         if (gameState_ == GameState::Playing) {
