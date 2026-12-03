@@ -405,6 +405,8 @@ namespace shootemup {
         if (gameState_ == GameState::Menu) {
             const float menuTitleX{(screenWidth_ - window_.textWidth("SHOOT'EM UP", 4.0F)) / 2};
             window_.drawText("SHOOT'EM UP", menuTitleX, 200.0F, 4.0F);
+            // Panneau noir semi-transparent derrière les choix et le record, pour les détacher du fond
+            window_.fillRectangle(Rectangle{200.0F, 270.0F, 400.0F, 300.0F}, Color{0, 0, 0, 170});
         }
 
         const auto options{currentOptions()};
@@ -412,7 +414,8 @@ namespace shootemup {
             const std::string label{index == selection_ ? std::format("> {} <", options[index]) : std::string{options[index]}};
             const float labelX{(screenWidth_ - window_.textWidth(label, 2.0F)) / 2};
             const float labelY{290.0F + static_cast<float>(index) * 32.0F};
-            window_.drawText(label, labelX, labelY, 2.0F);
+            const Color labelColor{index == selection_ ? yellow : white};
+            window_.drawText(label, labelX, labelY, 2.0F, labelColor);
         }
 
         if (gameState_ == GameState::Menu) {

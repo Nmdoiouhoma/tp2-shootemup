@@ -23,9 +23,9 @@ namespace shootemup {
         SDL_RenderClear(renderer_.get());
     }
 
-    void Window::drawText(std::string_view text, float x, float y, float scale) {
+    void Window::drawText(std::string_view text, float x, float y, float scale, Color color) {
         SDL_SetRenderScale(renderer_.get(), scale, scale);
-        SDL_SetRenderDrawColor(renderer_.get(), white.red, white.green, white.blue, white.alpha);
+        SDL_SetRenderDrawColor(renderer_.get(), color.red, color.green, color.blue, color.alpha);
         SDL_RenderDebugText(renderer_.get(), x / scale, y / scale, std::string{text}.c_str());
         SDL_SetRenderScale(renderer_.get(), 1.0F, 1.0F);
     }
@@ -46,5 +46,12 @@ namespace shootemup {
     void Window::drawTexture(const Texture &texture, Rectangle rectangle) {
         const SDL_FRect sdlRectangle{rectangle.x, rectangle.y, rectangle.width, rectangle.height};
         SDL_RenderTexture(renderer_.get(), texture.get(), nullptr, &sdlRectangle);
+    }
+
+    void Window::fillRectangle(Rectangle rectangle, Color color) {
+        const SDL_FRect sdlRectangle{rectangle.x, rectangle.y, rectangle.width, rectangle.height};
+        SDL_SetRenderDrawBlendMode(renderer_.get(), SDL_BLENDMODE_BLEND);
+        SDL_SetRenderDrawColor(renderer_.get(), color.red, color.green, color.blue, color.alpha);
+        SDL_RenderFillRect(renderer_.get(), &sdlRectangle);
     }
 }

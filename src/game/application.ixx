@@ -15,6 +15,7 @@ import item_spawner;
 import texture;
 import rectangle;
 import best_scores;
+import color;
 
 export namespace shootemup {
     enum class GameState {

@@ -14,7 +14,7 @@ export namespace shootemup {
 
         void clear();
 
-        void drawText(std::string_view text, float x, float y, float scale);
+        void drawText(std::string_view text, float x, float y, float scale, Color color = white);
 
         void present();
 
@@ -23,6 +23,8 @@ export namespace shootemup {
         Texture loadTexture(const std::string &fileName);
 
         void drawTexture(const Texture &texture, Rectangle rectangle);
+
+        void fillRectangle(Rectangle rectangle, Color color);
 
     private:
         std::unique_ptr<SDL_Window, decltype(&SDL_DestroyWindow)> window_;

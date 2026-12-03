@@ -11,4 +11,5 @@ export namespace shootemup {
 
     inline constexpr Color white{255, 255, 255};
     inline constexpr Color black{0, 0, 0};
+    inline constexpr Color yellow{255, 220, 60};
 }
