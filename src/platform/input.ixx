@@ -13,11 +13,14 @@ export namespace shootemup {
 
         [[nodiscard]] bool restartPressed() const;
 
+        [[nodiscard]] bool pausePressed() const;
+
         [[nodiscard]] Vector2 direction() const;
 
     private:
         bool quitRequested_{false};
         bool firePressed_{false};
         bool restartPressed_{false};
+        bool pausePressed_{false};
     };
 }

@@ -62,6 +62,14 @@ namespace shootemup {
         if (input_.restartPressed() && gameState_ == GameState::GameOver) {
             restart();
         }
+
+        if (input_.pausePressed()) {
+            if (gameState_ == GameState::Paused) {
+                gameState_ = GameState::Playing;
+            } else if (gameState_ == GameState::Playing) {
+                gameState_ = GameState::Paused;
+            }
+        }
     }
 
     void Application::update(float deltaSeconds) {
@@ -230,11 +238,16 @@ namespace shootemup {
             window_.drawTexture(itemTexture(item.getItemType()), item.getBounds());
         }
 
-        if (gameState_ == GameState::Playing) {
+        if (gameState_ == GameState::Playing || gameState_ == GameState::Paused) {
             const std::string scoreText{std::format("Score : {}", session_.getScore())};
             const std::string livesText{std::format("Vies : {}", session_.getLives())};
             window_.drawText(scoreText, 10.0F, 10.0F, 2.0F);
             window_.drawText(livesText, 10.0F, 30.0F, 2.0F);
+        }
+
+        if (gameState_ == GameState::Paused) {
+            const float pauseX{(screenWidth_ - window_.textWidth("PAUSEcommit et push ", 4.0F)) / 2};
+            window_.drawText("PAUSE", pauseX, 280.0F, 4.0F);
         }
 
         if (gameState_ == GameState::GameOver) {

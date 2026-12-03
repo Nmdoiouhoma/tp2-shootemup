@@ -8,6 +8,7 @@ namespace shootemup {
         quitRequested_ = false;
         firePressed_ = false;
         restartPressed_ = false;
+        pausePressed_ = false;
 
         SDL_Event event{};
         while (SDL_PollEvent(&event)) {
@@ -24,6 +25,9 @@ namespace shootemup {
                         break;
                     case SDL_SCANCODE_RETURN:
                         restartPressed_ = true;
+                        break;
+                    case SDL_SCANCODE_P:
+                        pausePressed_ = true;
                         break;
                     default:
                         break;
@@ -44,6 +48,10 @@ namespace shootemup {
         return restartPressed_;
     }
 
+    bool Input::pausePressed() const {
+        return pausePressed_;
+    }
+
     Vector2 Input::direction() const {
         const bool *keys{SDL_GetKeyboardState(nullptr)};
         Vector2 direction{};
@@ -62,4 +70,6 @@ namespace shootemup {
         }
         return direction;
     }
+
+
 }

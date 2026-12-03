@@ -19,6 +19,7 @@ export namespace shootemup {
     enum class GameState {
         Playing,
         GameOver,
+        Paused,
     };
 
     class Application {
