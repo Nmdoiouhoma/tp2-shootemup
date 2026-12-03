@@ -183,7 +183,9 @@ namespace shootemup {
     void Application::handleCollisions() {
         const int earnedPoints{collisionManager_.handleProjectilesHitEnemies(projectiles_, enemies_)};
         session_.addPoints(earnedPoints);
-        itemSpawner_.dropItems(enemies_, items_);
+        if (difficultySettings().dropsItems) {
+            itemSpawner_.dropItems(enemies_, items_);
+        }
         const auto collectedTypes{collisionManager_.collectItems(player_, items_)};
         for (const auto &type: collectedTypes) {
             switch (type) {
@@ -293,6 +295,9 @@ namespace shootemup {
             case Difficulty::TimeAttack: {
                 return DifficultySettings{.timeLimit = 60.0F};
             }
+            case Difficulty::NoBonus: {
+                return DifficultySettings{.dropsItems = false};
+            }
         }
         return DifficultySettings{};
     }
@@ -313,6 +318,9 @@ namespace shootemup {
             }
             case Difficulty::TimeAttack: {
                 return mainMenuOptions_[4];
+            }
+            case Difficulty::NoBonus: {
+                return mainMenuOptions_[5];
             }
         }
         return mainMenuOptions_[1];
