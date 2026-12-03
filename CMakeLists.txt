@@ -23,6 +23,7 @@ set(TESTS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/tests)
 # Pour "import std"
 include(cmake/std.cmake)
 include(cmake/compile_options.cmake)
+include(cmake/json.cmake)
 
 # Bibliothèque graphique
 find_package(SDL3 REQUIRED CONFIG)
@@ -46,7 +47,7 @@ target_sources(${PROJECT_NAME}
         ${PROJECT_FILES}
 )
 compile_options(${PROJECT_NAME})
-target_link_libraries(${PROJECT_NAME} SDL3::SDL3)
+target_link_libraries(${PROJECT_NAME} SDL3::SDL3 nlohmann_json::nlohmann_json)
 
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
@@ -64,7 +65,7 @@ target_sources(tests
         ${PROJECT_FILES}
 )
 compile_options(tests)
-target_link_libraries(tests Catch2::Catch2WithMain SDL3::SDL3)
+target_link_libraries(tests Catch2::Catch2WithMain SDL3::SDL3 nlohmann_json::nlohmann_json)
 
 # Configuration automatique pour CTest
 include(CTest)
