@@ -14,6 +14,7 @@ import item;
 import item_spawner;
 import texture;
 import rectangle;
+import best_scores;
 
 export namespace shootemup {
     enum class GameState {
@@ -63,6 +64,8 @@ export namespace shootemup {
 
         DifficultySettings difficultySettings() const;
 
+        std::string_view difficultyName() const;
+
         std::span<const std::string_view> currentOptions() const;
 
         static constexpr int screenWidth_{800};
@@ -107,5 +110,7 @@ export namespace shootemup {
         Texture menuBackgroundTexture_;
         Difficulty difficulty_{Difficulty::Medium};
         std::size_t selection_{0};
+        BestScores bestScores_{"best_scores.json"};
+        bool newRecord_{false};
     };
 }

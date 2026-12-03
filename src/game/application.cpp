@@ -139,6 +139,7 @@ namespace shootemup {
         if (session_.isOver()) {
             gameState_ = GameState::GameOver;
             selection_ = 0;
+            newRecord_ = bestScores_.submit(difficultyName(), session_.getScore());
         }
         removeDeadObjects();
         spawner_.spawnEnemies(deltaSeconds * difficultySettings().spawnEnemy, enemies_);
@@ -282,6 +283,21 @@ namespace shootemup {
             }
         }
         return DifficultySettings{1.0F, 1.0F};
+    }
+
+    std::string_view Application::difficultyName() const {
+        switch (difficulty_) {
+            case Difficulty::Easy: {
+                return mainMenuOptions_[0];
+            }
+            case Difficulty::Medium: {
+                return mainMenuOptions_[1];
+            }
+            case Difficulty::Hard: {
+                return mainMenuOptions_[2];
+            }
+        }
+        return mainMenuOptions_[1];
     }
 
     void Application::render() {
