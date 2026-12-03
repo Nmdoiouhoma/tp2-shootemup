@@ -181,6 +181,19 @@ BACKGROUND_COLOR = (8, 8, 24, 255)
 STAR_COLORS = [(255, 255, 255, 255), (150, 160, 190, 255), (90, 100, 130, 255)]
 STAR_DENSITY = 0.015
 
+# Fond du menu : dégradé violet, étoiles, planète à anneau et petite lune
+MENU_TOP_COLOR = (14, 8, 36)
+MENU_BOTTOM_COLOR = (58, 18, 70)
+PLANET_CENTER = (132, 98)
+PLANET_RADIUS = 26
+PLANET_LIGHT = (255, 170, 90)
+PLANET_DARK = (120, 45, 60)
+RING_COLOR = (230, 200, 150, 255)
+MOON_CENTER = (24, 22)
+MOON_RADIUS = 6
+MOON_LIGHT = (200, 200, 215)
+MOON_DARK = (90, 90, 110)
+
 
 def write_png(path, pixels):
     """Écrit une image PNG en RGBA. `pixels` est une liste de lignes de tuples (r, g, b, a)."""
@@ -241,6 +254,64 @@ def background_pixels(scale):
     return pixels
 
 
+def mix(first, second, ratio):
+    """Mélange deux couleurs RGB : ratio 0 donne `first`, ratio 1 donne `second`."""
+    return tuple(round(a + (b - a) * ratio) for a, b in zip(first, second))
+
+
+def shaded_sphere(x, y, center, radius, light, dark):
+    """Couleur d'une sphère éclairée en haut à gauche, ou None hors de la sphère."""
+    dx = x - center[0]
+    dy = y - center[1]
+    if dx * dx + dy * dy > (radius - 0.5) ** 2:
+        return None
+    # Plus le point est loin du coin éclairé, plus il est sombre
+    light_x = center[0] - radius * 0.5
+    light_y = center[1] - radius * 0.5
+    distance = ((x - light_x) ** 2 + (y - light_y) ** 2) ** 0.5
+    ratio = min(distance / (radius * 1.6), 1.0)
+    return mix(light, dark, ratio) + (255,)
+
+
+def menu_background_pixels(scale):
+    """Fond du menu ; graine fixe pour obtenir toujours la même image."""
+    generator = random.Random(7)
+    grid = []
+    for y in range(BACKGROUND_HEIGHT):
+        base = mix(MENU_TOP_COLOR, MENU_BOTTOM_COLOR, y / (BACKGROUND_HEIGHT - 1)) + (255,)
+        line = []
+        for x in range(BACKGROUND_WIDTH):
+            color = base
+            if generator.random() < STAR_DENSITY * 1.5:
+                color = generator.choice(STAR_COLORS)
+
+            # Anneau de la planète : ellipse aplatie, cachée derrière la planète en haut
+            ring_x = (x - PLANET_CENTER[0]) / (PLANET_RADIUS * 1.8)
+            ring_y = (y - PLANET_CENTER[1]) / (PLANET_RADIUS * 0.45)
+            ring_distance = ring_x * ring_x + ring_y * ring_y
+            on_ring = 0.75 < ring_distance < 1.0
+
+            planet = shaded_sphere(x, y, PLANET_CENTER, PLANET_RADIUS, PLANET_LIGHT, PLANET_DARK)
+            moon = shaded_sphere(x, y, MOON_CENTER, MOON_RADIUS, MOON_LIGHT, MOON_DARK)
+
+            if on_ring and (planet is None or y > PLANET_CENTER[1]):
+                color = RING_COLOR
+            elif planet is not None:
+                color = planet
+            elif moon is not None:
+                color = moon
+            line.append(color)
+        grid.append(line)
+
+    pixels = []
+    for line in grid:
+        row = []
+        for color in line:
+            row.extend([color] * scale)
+        pixels.extend([row] * scale)
+    return pixels
+
+
 def main():
     OUTPUT_DIR.mkdir(exist_ok=True)
     for file_name, grid, scale in SPRITES:
@@ -248,6 +319,8 @@ def main():
         print(f"{file_name} : {len(grid[0]) * scale} × {len(grid) * scale}")
     write_png(OUTPUT_DIR / "background.png", background_pixels(5))
     print(f"background.png : {BACKGROUND_WIDTH * 5} × {BACKGROUND_HEIGHT * 5}")
+    write_png(OUTPUT_DIR / "menu_background.png", menu_background_pixels(5))
+    print(f"menu_background.png : {BACKGROUND_WIDTH * 5} × {BACKGROUND_HEIGHT * 5}")
 
 
 if __name__ == "__main__":

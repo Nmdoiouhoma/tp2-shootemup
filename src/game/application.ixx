@@ -63,11 +63,17 @@ export namespace shootemup {
 
         DifficultySettings difficultySettings() const;
 
+        std::span<const std::string_view> currentOptions() const;
+
         static constexpr int screenWidth_{800};
         static constexpr int screenHeight_{600};
         static constexpr float tripleShotSpacing_{15.0F};
         static constexpr float slowDuration_{5.0F};
         static constexpr float slowFactor_{0.5F};
+        static constexpr std::array difficulties_{Difficulty::Easy, Difficulty::Medium, Difficulty::Hard};
+        static constexpr std::array<std::string_view, 3> mainMenuOptions_{"Facile", "Moyen", "Difficile"};
+        static constexpr std::array<std::string_view, 3> pauseOptions_{"Reprendre", "Recommencer", "Retour menu"};
+        static constexpr std::array<std::string_view, 2> gameOverOptions_{"Recommencer", "Retour menu"};
 
         SdlContext sdlContext_;
         Window window_;
@@ -81,7 +87,7 @@ export namespace shootemup {
         bool isRunning_{true};
         std::chrono::steady_clock::time_point previousTime_{std::chrono::steady_clock::now()};
         CollisionManager collisionManager_{};
-        GameState gameState_{GameState::Playing};
+        GameState gameState_{GameState::Menu};
         std::vector<Item> items_{};
         ItemSpawner itemSpawner_{};
         float slowTimer_{0.0F};
@@ -98,6 +104,8 @@ export namespace shootemup {
         Texture speedTexture_;
         Texture bombTexture_;
         Texture slowTexture_;
+        Texture menuBackgroundTexture_;
         Difficulty difficulty_{Difficulty::Medium};
+        std::size_t selection_{0};
     };
 }

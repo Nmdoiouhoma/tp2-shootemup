@@ -15,7 +15,8 @@ namespace shootemup {
           fiveShotTexture_{window_.loadTexture("five_shot.png")},
           speedTexture_{window_.loadTexture("speed.png")},
           bombTexture_{window_.loadTexture("bomb.png")},
-          slowTexture_{window_.loadTexture("slow.png")} {
+          slowTexture_{window_.loadTexture("slow.png")},
+          menuBackgroundTexture_{window_.loadTexture("menu_background.png")} {
     }
 
     void Application::run() {
@@ -59,8 +60,47 @@ namespace shootemup {
                 }
             }
         }
-        if (input_.restartPressed() && gameState_ == GameState::GameOver) {
-            restart();
+
+        const auto options{currentOptions()};
+        if (input_.upPressed() && selection_ > 0) {
+            --selection_;
+        }
+
+        if (input_.downPressed() && selection_ + 1 < options.size()) {
+            ++selection_;
+        }
+
+        if (input_.restartPressed()) {
+            switch (gameState_) {
+                case GameState::Menu: {
+                    difficulty_ = difficulties_[selection_];
+                    restart();
+                    break;
+                }
+                case GameState::Paused: {
+                    if (selection_ == 0) {
+                        gameState_ = GameState::Playing;
+                    } else if (selection_ == 1) {
+                        restart();
+                    } else {
+                        gameState_ = GameState::Menu;
+                        selection_ = 0;
+                    }
+                    break;
+                }
+                case GameState::GameOver: {
+                    if (selection_ == 0) {
+                        restart();
+                    } else {
+                        gameState_ = GameState::Menu;
+                        selection_ = 0;
+                    }
+                    break;
+                }
+                case GameState::Playing: {
+                    break;
+                }
+            }
         }
 
         if (input_.pausePressed()) {
@@ -68,8 +108,27 @@ namespace shootemup {
                 gameState_ = GameState::Playing;
             } else if (gameState_ == GameState::Playing) {
                 gameState_ = GameState::Paused;
+                selection_ = 0;
             }
         }
+    }
+
+    std::span<const std::string_view> Application::currentOptions() const {
+        switch (gameState_) {
+            case GameState::Menu: {
+                return mainMenuOptions_;
+            }
+            case GameState::Paused: {
+                return pauseOptions_;
+            }
+            case GameState::GameOver: {
+                return gameOverOptions_;
+            }
+            case GameState::Playing: {
+                return {};
+            }
+        }
+        return {};
     }
 
     void Application::update(float deltaSeconds) {
@@ -79,6 +138,7 @@ namespace shootemup {
         handleEnemiesPassed();
         if (session_.isOver()) {
             gameState_ = GameState::GameOver;
+            selection_ = 0;
         }
         removeDeadObjects();
         spawner_.spawnEnemies(deltaSeconds * difficultySettings().spawnEnemy, enemies_);
@@ -227,32 +287,36 @@ namespace shootemup {
     void Application::render() {
         window_.clear();
         const Rectangle screen{0.0F, 0.0F, static_cast<float>(screenWidth_), static_cast<float>(screenHeight_)};
-        window_.drawTexture(backgroundTexture_, screen);
-        window_.drawTexture(playerTexture_, player_.getBounds());
+        const Texture &background{gameState_ == GameState::Menu ? menuBackgroundTexture_ : backgroundTexture_};
+        window_.drawTexture(background, screen);
 
-        for (const auto &projectile: projectiles_) {
-            window_.drawTexture(projectileTexture_, projectile.getBounds());
-        }
+        if (gameState_ != GameState::Menu) {
+            window_.drawTexture(playerTexture_, player_.getBounds());
 
-        for (const auto &enemy: enemies_) {
-            switch (enemy->getSprite()) {
-                case EnemySprite::Small: {
-                    window_.drawTexture(smallEnemyTexture_, enemy->getBounds());
-                    break;
-                }
-                case EnemySprite::Medium: {
-                    window_.drawTexture(mediumEnemyTexture_, enemy->getBounds());
-                    break;
-                }
-                case EnemySprite::Big: {
-                    window_.drawTexture(bigEnemyTexture_, enemy->getBounds());
-                    break;
+            for (const auto &projectile: projectiles_) {
+                window_.drawTexture(projectileTexture_, projectile.getBounds());
+            }
+
+            for (const auto &enemy: enemies_) {
+                switch (enemy->getSprite()) {
+                    case EnemySprite::Small: {
+                        window_.drawTexture(smallEnemyTexture_, enemy->getBounds());
+                        break;
+                    }
+                    case EnemySprite::Medium: {
+                        window_.drawTexture(mediumEnemyTexture_, enemy->getBounds());
+                        break;
+                    }
+                    case EnemySprite::Big: {
+                        window_.drawTexture(bigEnemyTexture_, enemy->getBounds());
+                        break;
+                    }
                 }
             }
-        }
 
-        for (const auto &item: items_) {
-            window_.drawTexture(itemTexture(item.getItemType()), item.getBounds());
+            for (const auto &item: items_) {
+                window_.drawTexture(itemTexture(item.getItemType()), item.getBounds());
+            }
         }
 
         if (gameState_ == GameState::Playing || gameState_ == GameState::Paused) {
@@ -263,17 +327,31 @@ namespace shootemup {
         }
 
         if (gameState_ == GameState::Paused) {
-            const float pauseX{(screenWidth_ - window_.textWidth("PAUSEcommit et push ", 4.0F)) / 2};
-            window_.drawText("PAUSE", pauseX, 280.0F, 4.0F);
+            const float pauseX{(screenWidth_ - window_.textWidth("PAUSE", 4.0F)) / 2};
+            window_.drawText("PAUSE", pauseX, 200.0F, 4.0F);
         }
 
         if (gameState_ == GameState::GameOver) {
             const float titleX{(screenWidth_ - window_.textWidth("GAME OVER", 4.0F)) / 2};
-            window_.drawText("GAME OVER", titleX, 280.0F, 4.0F);
+            window_.drawText("GAME OVER", titleX, 200.0F, 4.0F);
             const std::string scoreText{std::format("Score : {}", session_.getScore())};
             const float scoreX{(screenWidth_ - window_.textWidth(scoreText, 2.0F)) / 2};
-            window_.drawText(scoreText, scoreX, 330.0F, 2.0F);
+            window_.drawText(scoreText, scoreX, 250.0F, 2.0F);
         }
+
+        if (gameState_ == GameState::Menu) {
+            const float menuTitleX{(screenWidth_ - window_.textWidth("SHOOT'EM UP", 4.0F)) / 2};
+            window_.drawText("SHOOT'EM UP", menuTitleX, 200.0F, 4.0F);
+        }
+
+        const auto options{currentOptions()};
+        for (std::size_t index{0}; index < options.size(); ++index) {
+            const std::string label{index == selection_ ? std::format("> {} <", options[index]) : std::string{options[index]}};
+            const float labelX{(screenWidth_ - window_.textWidth(label, 2.0F)) / 2};
+            const float labelY{300.0F + static_cast<float>(index) * 40.0F};
+            window_.drawText(label, labelX, labelY, 2.0F);
+        }
+
         window_.present();
     }
 }
