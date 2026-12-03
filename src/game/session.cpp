@@ -17,9 +17,9 @@ namespace shootemup {
         return score_;
     }
 
-    void GameSession::reset() {
+    void GameSession::reset(int startingLives) {
         score_ = 0;
-        lives_ = startingLives_;
+        lives_ = startingLives;
     }
 
     int GameSession::getLives() const {

@@ -15,7 +15,7 @@ export namespace shootemup {
 
         int getLives() const;
 
-        void reset();
+        void reset(int startingLives);
 
         void gainLife();
 

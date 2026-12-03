@@ -146,7 +146,7 @@ namespace shootemup {
     }
 
     void Application::restart() {
-        session_.reset();
+        session_.reset(difficultySettings().lives);
         gameState_ = GameState::Playing;
         player_ = Player{screenWidth_, screenHeight_};
         projectiles_.clear();
@@ -184,7 +184,9 @@ namespace shootemup {
         for (const auto &type: collectedTypes) {
             switch (type) {
                 case ItemType::ExtraLife: {
-                    session_.gainLife();
+                    if (difficulty_ != Difficulty::SuddenDeath) {
+                        session_.gainLife();
+                    }
                     break;
                 }
                 case ItemType::TripleShot: {
@@ -273,16 +275,19 @@ namespace shootemup {
     DifficultySettings Application::difficultySettings() const {
         switch (difficulty_) {
             case Difficulty::Easy: {
-                return DifficultySettings{0.75F, 0.75F};
+                return DifficultySettings{0.75F, 0.75F, 3};
             }
             case Difficulty::Medium: {
-                return DifficultySettings{1.0F, 1.0F};
+                return DifficultySettings{1.0F, 1.0F, 3};
             }
             case Difficulty::Hard: {
-                return DifficultySettings{1.3F, 1.5F};
+                return DifficultySettings{1.3F, 1.5F, 3};
+            }
+            case Difficulty::SuddenDeath: {
+                return DifficultySettings{1.3F, 1.5F, 1};
             }
         }
-        return DifficultySettings{1.0F, 1.0F};
+        return DifficultySettings{1.0F, 1.0F, 3};
     }
 
     std::string_view Application::difficultyName() const {
@@ -295,6 +300,9 @@ namespace shootemup {
             }
             case Difficulty::Hard: {
                 return mainMenuOptions_[2];
+            }
+            case Difficulty::SuddenDeath: {
+                return mainMenuOptions_[3];
             }
         }
         return mainMenuOptions_[1];

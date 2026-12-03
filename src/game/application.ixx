@@ -28,11 +28,13 @@ export namespace shootemup {
         Easy,
         Medium,
         Hard,
+        SuddenDeath,
     };
 
     struct DifficultySettings {
         float speedEnemy{};
         float spawnEnemy{};
+        int lives{};
     };
 
     class Application {
@@ -73,8 +75,8 @@ export namespace shootemup {
         static constexpr float tripleShotSpacing_{15.0F};
         static constexpr float slowDuration_{5.0F};
         static constexpr float slowFactor_{0.5F};
-        static constexpr std::array difficulties_{Difficulty::Easy, Difficulty::Medium, Difficulty::Hard};
-        static constexpr std::array<std::string_view, 3> mainMenuOptions_{"Facile", "Moyen", "Difficile"};
+        static constexpr std::array difficulties_{Difficulty::Easy, Difficulty::Medium, Difficulty::Hard, Difficulty::SuddenDeath};
+        static constexpr std::array<std::string_view, 4> mainMenuOptions_{"Facile", "Moyen", "Difficile", "Mort Subite"};
         static constexpr std::array<std::string_view, 3> pauseOptions_{"Reprendre", "Recommencer", "Retour menu"};
         static constexpr std::array<std::string_view, 2> gameOverOptions_{"Recommencer", "Retour menu"};
 
