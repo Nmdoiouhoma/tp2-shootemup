@@ -12,7 +12,8 @@ namespace shootemup {
         if (spawnTimer_ > nextSpawnDelay_) {
             const Vector2 startPosition{spawnX_(randomEngine_), -Enemy::getMaxHeight()};
 
-            switch (spawnType_(randomEngine_)) {
+            const int type{onlyBigEnemies_ ? 2 : spawnType_(randomEngine_)};
+            switch (type) {
                 case 0:
                     enemies.push_back(std::make_unique<SmallEnemy>(startPosition));
                     break;
@@ -31,7 +32,9 @@ namespace shootemup {
         }
     }
 
-    void Spawner::reset() {
+    void Spawner::reset(float minimumSpawnInterval, bool onlyBigEnemies) {
+        minimumSpawnInterval_ = minimumSpawnInterval;
+        onlyBigEnemies_ = onlyBigEnemies;
         spawnTimer_ = 0.0F;
         currentSpawnInterval_ = spawnInterval_;
         nextSpawnDelay_ = spawnInterval_;

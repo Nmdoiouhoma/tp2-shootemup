@@ -149,15 +149,16 @@ namespace shootemup {
     }
 
     void Application::restart() {
-        session_.reset(difficultySettings().lives);
+        const DifficultySettings settings{difficultySettings()};
+        session_.reset(settings.lives);
         gameState_ = GameState::Playing;
         player_ = Player{screenWidth_, screenHeight_};
         projectiles_.clear();
         enemies_.clear();
-        spawner_.reset();
+        spawner_.reset(settings.minimumSpawnInterval, settings.onlyBigEnemies);
         items_.clear();
         slowTimer_ = 0.0F;
-        remainingTime_ = difficultySettings().timeLimit;
+        remainingTime_ = settings.timeLimit;
     }
 
     void Application::updatePlayer(float deltaSeconds) {
@@ -298,6 +299,11 @@ namespace shootemup {
             case Difficulty::NoBonus: {
                 return DifficultySettings{.dropsItems = false};
             }
+            case Difficulty::InfernalWave: {
+                return DifficultySettings{
+                    .speedEnemy = 1.5F, .spawnEnemy = 1.5F, .minimumSpawnInterval = 0.1F, .onlyBigEnemies = true
+                };
+            }
         }
         return DifficultySettings{};
     }
@@ -321,6 +327,9 @@ namespace shootemup {
             }
             case Difficulty::NoBonus: {
                 return mainMenuOptions_[5];
+            }
+            case Difficulty::InfernalWave: {
+                return mainMenuOptions_[6];
             }
         }
         return mainMenuOptions_[1];

@@ -13,13 +13,14 @@ export namespace shootemup {
 
         void spawnEnemies(float deltaSeconds, std::vector<std::unique_ptr<Enemy> > &enemies);
 
-        void reset();
+        void reset(float minimumSpawnInterval, bool onlyBigEnemies);
 
     private:
-        static constexpr float minimumSpawnInterval_{0.3F};
         static constexpr float spawnIntervalDecrease_{0.02F};
         static constexpr float spawnInterval_{1.0F};
 
+        float minimumSpawnInterval_{0.3F};
+        bool onlyBigEnemies_{false};
         float currentSpawnInterval_{spawnInterval_};
         float spawnTimer_{0.0F};
 
