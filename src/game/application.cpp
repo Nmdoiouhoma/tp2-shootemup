@@ -81,7 +81,7 @@ namespace shootemup {
             gameState_ = GameState::GameOver;
         }
         removeDeadObjects();
-        spawner_.spawnEnemies(deltaSeconds, enemies_);
+        spawner_.spawnEnemies(deltaSeconds * difficultySettings().spawnEnemy, enemies_);
     }
 
     void Application::restart() {
@@ -105,7 +105,9 @@ namespace shootemup {
             projectile.update(deltaSeconds);
         }
         slowTimer_ = std::max(slowTimer_ - deltaSeconds, 0.0F);
-        const float enemyDeltaSeconds{slowTimer_ > 0.0F ? deltaSeconds * slowFactor_ : deltaSeconds};
+        const float enemyDeltaSeconds{
+            (slowTimer_ > 0.0F ? deltaSeconds * slowFactor_ : deltaSeconds) * difficultySettings().speedEnemy
+        };
         for (auto &enemy: enemies_) {
             enemy->update(enemyDeltaSeconds);
         }
@@ -205,6 +207,21 @@ namespace shootemup {
             }
         }
         return extraLifeTexture_;
+    }
+
+    DifficultySettings Application::difficultySettings() const {
+        switch (difficulty_) {
+            case Difficulty::Easy: {
+                return DifficultySettings{0.75F, 0.75F};
+            }
+            case Difficulty::Medium: {
+                return DifficultySettings{1.0F, 1.0F};
+            }
+            case Difficulty::Hard: {
+                return DifficultySettings{1.3F, 1.5F};
+            }
+        }
+        return DifficultySettings{1.0F, 1.0F};
     }
 
     void Application::render() {

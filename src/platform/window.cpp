@@ -39,7 +39,7 @@ namespace shootemup {
     }
 
     Texture Window::loadTexture(const std::string &fileName) {
-        const std::string fullPath{std::string{ SDL_GetBasePath()} + "assets/" + fileName};
+        const std::string fullPath{std::string{SDL_GetBasePath()} + "assets/" + fileName};
         return Texture{renderer_.get(), fullPath};
     }
 

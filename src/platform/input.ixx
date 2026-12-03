@@ -15,6 +15,10 @@ export namespace shootemup {
 
         [[nodiscard]] bool pausePressed() const;
 
+        [[nodiscard]] bool upPressed() const;
+
+        [[nodiscard]] bool downPressed() const;
+
         [[nodiscard]] Vector2 direction() const;
 
     private:
@@ -22,5 +26,7 @@ export namespace shootemup {
         bool firePressed_{false};
         bool restartPressed_{false};
         bool pausePressed_{false};
+        bool upPressed_{false};
+        bool downPressed_{false};
     };
 }

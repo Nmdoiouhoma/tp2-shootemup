@@ -20,6 +20,18 @@ export namespace shootemup {
         Playing,
         GameOver,
         Paused,
+        Menu,
+    };
+
+    enum class Difficulty {
+        Easy,
+        Medium,
+        Hard,
+    };
+
+    struct DifficultySettings {
+        float speedEnemy{};
+        float spawnEnemy{};
     };
 
     class Application {
@@ -48,6 +60,8 @@ export namespace shootemup {
         void render();
 
         const Texture &itemTexture(ItemType type) const;
+
+        DifficultySettings difficultySettings() const;
 
         static constexpr int screenWidth_{800};
         static constexpr int screenHeight_{600};
@@ -84,5 +98,6 @@ export namespace shootemup {
         Texture speedTexture_;
         Texture bombTexture_;
         Texture slowTexture_;
+        Difficulty difficulty_{Difficulty::Medium};
     };
 }
