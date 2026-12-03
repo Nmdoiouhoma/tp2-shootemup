@@ -340,6 +340,8 @@ namespace shootemup {
             const std::string livesText{std::format("Vies : {}", session_.getLives())};
             window_.drawText(scoreText, 10.0F, 10.0F, 2.0F);
             window_.drawText(livesText, 10.0F, 30.0F, 2.0F);
+            const std::string recordText{std::format("Record : {}", bestScores_.get(difficultyName()))};
+            window_.drawText(recordText, 10.0F, 50.0F, 2.0F);
         }
 
         if (gameState_ == GameState::Paused) {
@@ -366,6 +368,23 @@ namespace shootemup {
             const float labelX{(screenWidth_ - window_.textWidth(label, 2.0F)) / 2};
             const float labelY{300.0F + static_cast<float>(index) * 40.0F};
             window_.drawText(label, labelX, labelY, 2.0F);
+        }
+
+        if (gameState_ == GameState::Menu) {
+            const std::string recordText{std::format("Record : {}", bestScores_.get(mainMenuOptions_[selection_]))};
+            const float recordX{(screenWidth_ - window_.textWidth(recordText, 2.0F)) / 2};
+            window_.drawText(recordText, recordX, 460.0F, 2.0F);
+        }
+
+        if (gameState_ == GameState::GameOver) {
+            const std::string recordText{std::format("Record : {}", bestScores_.get(difficultyName()))};
+            const float recordX{(screenWidth_ - window_.textWidth(recordText, 2.0F)) / 2};
+            window_.drawText(recordText, recordX, 420.0F, 2.0F);
+
+            if (newRecord_) {
+                const float newRecordX{(screenWidth_ - window_.textWidth("NOUVEAU RECORD !", 2.0F)) / 2};
+                window_.drawText("NOUVEAU RECORD !", newRecordX, 450.0F, 2.0F);
+            }
         }
 
         window_.present();
