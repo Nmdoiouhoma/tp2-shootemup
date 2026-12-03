@@ -136,7 +136,10 @@ namespace shootemup {
         updateObjects(deltaSeconds);
         handleCollisions();
         handleEnemiesPassed();
-        if (session_.isOver()) {
+        if (difficultySettings().timeLimit > 0.0F) {
+            remainingTime_ = std::max(remainingTime_ - deltaSeconds, 0.0F);
+        }
+        if (session_.isOver() || isTimeUp()) {
             gameState_ = GameState::GameOver;
             selection_ = 0;
             newRecord_ = bestScores_.submit(difficultyName(), session_.getScore());
@@ -154,6 +157,7 @@ namespace shootemup {
         spawner_.reset();
         items_.clear();
         slowTimer_ = 0.0F;
+        remainingTime_ = difficultySettings().timeLimit;
     }
 
     void Application::updatePlayer(float deltaSeconds) {
@@ -275,19 +279,22 @@ namespace shootemup {
     DifficultySettings Application::difficultySettings() const {
         switch (difficulty_) {
             case Difficulty::Easy: {
-                return DifficultySettings{0.75F, 0.75F, 3};
+                return DifficultySettings{.speedEnemy = 0.75F, .spawnEnemy = 0.75F};
             }
             case Difficulty::Medium: {
-                return DifficultySettings{1.0F, 1.0F, 3};
+                return DifficultySettings{};
             }
             case Difficulty::Hard: {
-                return DifficultySettings{1.3F, 1.5F, 3};
+                return DifficultySettings{.speedEnemy = 1.3F, .spawnEnemy = 1.5F};
             }
             case Difficulty::SuddenDeath: {
-                return DifficultySettings{1.3F, 1.5F, 1};
+                return DifficultySettings{.speedEnemy = 1.3F, .spawnEnemy = 1.5F, .lives = 1};
+            }
+            case Difficulty::TimeAttack: {
+                return DifficultySettings{.timeLimit = 60.0F};
             }
         }
-        return DifficultySettings{1.0F, 1.0F, 3};
+        return DifficultySettings{};
     }
 
     std::string_view Application::difficultyName() const {
@@ -304,8 +311,15 @@ namespace shootemup {
             case Difficulty::SuddenDeath: {
                 return mainMenuOptions_[3];
             }
+            case Difficulty::TimeAttack: {
+                return mainMenuOptions_[4];
+            }
         }
         return mainMenuOptions_[1];
+    }
+
+    bool Application::isTimeUp() const {
+        return difficultySettings().timeLimit > 0.0F && remainingTime_ <= 0.0F;
     }
 
     void Application::render() {
@@ -350,6 +364,11 @@ namespace shootemup {
             window_.drawText(livesText, 10.0F, 30.0F, 2.0F);
             const std::string recordText{std::format("Record : {}", bestScores_.get(difficultyName()))};
             window_.drawText(recordText, 10.0F, 50.0F, 2.0F);
+            if (difficultySettings().timeLimit > 0.0F) {
+                const int seconds{static_cast<int>(std::ceil(remainingTime_))};
+                const std::string timeText{std::format("Temps : {}", seconds)};
+                window_.drawText(timeText, 10.0F, 70.0F, 2.0F);
+            }
         }
 
         if (gameState_ == GameState::Paused) {
@@ -358,8 +377,9 @@ namespace shootemup {
         }
 
         if (gameState_ == GameState::GameOver) {
-            const float titleX{(screenWidth_ - window_.textWidth("GAME OVER", 4.0F)) / 2};
-            window_.drawText("GAME OVER", titleX, 200.0F, 4.0F);
+            const std::string_view title{isTimeUp() ? "TEMPS ECOULE" : "GAME OVER"};
+            const float titleX{(screenWidth_ - window_.textWidth(title, 4.0F)) / 2};
+            window_.drawText(title, titleX, 200.0F, 4.0F);
             const std::string scoreText{std::format("Score : {}", session_.getScore())};
             const float scoreX{(screenWidth_ - window_.textWidth(scoreText, 2.0F)) / 2};
             window_.drawText(scoreText, scoreX, 250.0F, 2.0F);
@@ -374,14 +394,14 @@ namespace shootemup {
         for (std::size_t index{0}; index < options.size(); ++index) {
             const std::string label{index == selection_ ? std::format("> {} <", options[index]) : std::string{options[index]}};
             const float labelX{(screenWidth_ - window_.textWidth(label, 2.0F)) / 2};
-            const float labelY{300.0F + static_cast<float>(index) * 40.0F};
+            const float labelY{290.0F + static_cast<float>(index) * 32.0F};
             window_.drawText(label, labelX, labelY, 2.0F);
         }
 
         if (gameState_ == GameState::Menu) {
             const std::string recordText{std::format("Record : {}", bestScores_.get(mainMenuOptions_[selection_]))};
             const float recordX{(screenWidth_ - window_.textWidth(recordText, 2.0F)) / 2};
-            window_.drawText(recordText, recordX, 460.0F, 2.0F);
+            window_.drawText(recordText, recordX, 530.0F, 2.0F);
         }
 
         if (gameState_ == GameState::GameOver) {

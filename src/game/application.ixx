@@ -29,12 +29,15 @@ export namespace shootemup {
         Medium,
         Hard,
         SuddenDeath,
+        TimeAttack,
     };
 
     struct DifficultySettings {
-        float speedEnemy{};
-        float spawnEnemy{};
-        int lives{};
+        float speedEnemy{1.0F};
+        float spawnEnemy{1.0F};
+        int lives{3};
+        // Durée de la partie en secondes ; 0 = pas de limite de temps
+        float timeLimit{0.0F};
     };
 
     class Application {
@@ -68,6 +71,8 @@ export namespace shootemup {
 
         std::string_view difficultyName() const;
 
+        bool isTimeUp() const;
+
         std::span<const std::string_view> currentOptions() const;
 
         static constexpr int screenWidth_{800};
@@ -75,8 +80,8 @@ export namespace shootemup {
         static constexpr float tripleShotSpacing_{15.0F};
         static constexpr float slowDuration_{5.0F};
         static constexpr float slowFactor_{0.5F};
-        static constexpr std::array difficulties_{Difficulty::Easy, Difficulty::Medium, Difficulty::Hard, Difficulty::SuddenDeath};
-        static constexpr std::array<std::string_view, 4> mainMenuOptions_{"Facile", "Moyen", "Difficile", "Mort Subite"};
+        static constexpr std::array difficulties_{Difficulty::Easy, Difficulty::Medium, Difficulty::Hard, Difficulty::SuddenDeath, Difficulty::TimeAttack};
+        static constexpr std::array<std::string_view, 5> mainMenuOptions_{"Facile", "Moyen", "Difficile", "Mort Subite", "Contre la montre"};
         static constexpr std::array<std::string_view, 3> pauseOptions_{"Reprendre", "Recommencer", "Retour menu"};
         static constexpr std::array<std::string_view, 2> gameOverOptions_{"Recommencer", "Retour menu"};
 
@@ -114,5 +119,6 @@ export namespace shootemup {
         std::size_t selection_{0};
         BestScores bestScores_{"best_scores.json"};
         bool newRecord_{false};
+        float remainingTime_{0.0F};
     };
 }
